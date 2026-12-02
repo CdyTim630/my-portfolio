@@ -37,9 +37,9 @@ describe("local project storage", () => {
   it("starts with the reviewed catalog without creating or modifying data", async () => {
     const catalog = await store.getCatalog();
     expect(catalog.available).toBe(true);
-    expect(catalog.entries).toHaveLength(21);
+    expect(catalog.entries).toHaveLength(20);
     expect(catalog.entries.every((entry) => entry.status === "seed")).toBe(true);
-    expect(await store.getPublishedDocuments()).toHaveLength(21);
+    expect(await store.getPublishedDocuments()).toHaveLength(20);
     expect(await readdir(directory)).toEqual([]);
   });
 
@@ -86,10 +86,10 @@ describe("local project storage", () => {
   it("only adds new works to the public collection after publication", async () => {
     const draft = document("new-local-work");
     await store.save("save", draft);
-    expect((await store.getCatalog()).entries).toHaveLength(22);
-    expect(await store.getPublishedDocuments()).toHaveLength(21);
+    expect((await store.getCatalog()).entries).toHaveLength(21);
+    expect(await store.getPublishedDocuments()).toHaveLength(20);
     await store.save("publish", draft);
-    expect(await store.getPublishedDocuments()).toHaveLength(22);
+    expect(await store.getPublishedDocuments()).toHaveLength(21);
   });
 
   it("serializes concurrent writes from multiple instances sharing a path", async () => {

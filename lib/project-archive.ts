@@ -418,30 +418,6 @@ export const additionalProjects: AdditionalProject[] = [
     },
   },
   {
-    id: "laughing-jianghu",
-    title: {
-      en: "Laughing Jianghu",
-      zh: "笑嗷江糊：不講武德大會",
-    },
-    summary: {
-      en: "A single-player strategy prototype with seeded tournament simulation, timed interventions and rule tests, using AI-generated art.",
-      zh: "採用 AI 生成美術的單人策略遊戲原型，以隨機種子控制錦標賽模擬，結合限時干預機制與規則測試。",
-    },
-    contribution: {
-      en: "Implemented simulation and game presentation; integrated a collaborator’s tournament UI and support charts.",
-      zh: "實作賽事模擬與遊戲畫面，並整合協作者製作的賽程介面及支持度圖表。",
-    },
-    kind: {
-      en: "Game prototype",
-      zh: "遊戲原型",
-    },
-    stack: ["Godot", "GDScript", "Web export"],
-    repository: "https://github.com/CdyTim630/laughing-jianghu-godot",
-    evidence:
-      "https://github.com/CdyTim630/laughing-jianghu-godot/tree/92ab517cc5127c4e2345af4c263ffd88540a13dd",
-    demo: "https://cdytim630.itch.io/laughing-jianghu",
-  },
-  {
     id: "2048-browser-game",
     title: {
       en: "2048",

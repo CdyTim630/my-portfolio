@@ -23,7 +23,6 @@ const projectKinds: Record<string, ArtworkKind> = {
   "ntu-im-orientation-2025": "camp",
   "nasa-systems-course": "network",
   "one-more-time": "combat",
-  "laughing-jianghu": "tournament",
   "2048-browser-game": "puzzle",
 };
 

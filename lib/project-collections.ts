@@ -180,14 +180,6 @@ export const projectGalleryMeta: Record<string, GalleryMeta> = {
       zh: "以閃避反擊與頭目戰為核心的動作遊戲原型。",
     },
   },
-  "laughing-jianghu": {
-    category: "play",
-    mark: "⚑",
-    teaser: {
-      en: "A tournament where timing changes the story.",
-      zh: "透過限時干預，影響武林大會的比賽結果。",
-    },
-  },
   "2048-browser-game": {
     category: "play",
     mark: "2048",

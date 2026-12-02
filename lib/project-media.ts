@@ -118,19 +118,6 @@ export const reviewedProjectMedia: Record<string, Capture[]> = {
       ),
     },
   ],
-  "laughing-jianghu": [
-    {
-      src: "/projects/captures/jianghu-battle.webp",
-      alt: t(
-        "Rendered tournament battle with fighter status, music and commentary controls",
-        "實際渲染的賽事戰鬥、選手狀態與音樂和轉播控制",
-      ),
-      caption: t(
-        "Original docs/battle-preview.png at 92ab517. AI artwork and other asset credits appear in the project's LICENSES.md.",
-        "儲存庫原始渲染圖 docs/battle-preview.png（92ab517），AI 美術及其他素材來源見專案 LICENSES.md。",
-      ),
-    },
-  ],
 };
 
 /** Seed content only: owner-published CMS snapshots continue to take precedence. */
