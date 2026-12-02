@@ -396,26 +396,27 @@ export const additionalProjects: AdditionalProject[] = [
   {
     id: "one-more-time",
     title: {
-      en: "One More Time",
-      zh: "One More Time 動作遊戲",
+      en: "Sword Art One More Time",
+      zh: "Sword Art One More Time",
     },
     summary: {
-      en: "A third-person Unity combat prototype with dodge-and-counter timing, staged boss encounters, coordinated cameras and bilingual menus.",
-      zh: "以 Unity 製作的第三人稱動作遊戲原型，包含閃避反擊、多階段頭目戰、鏡頭演出與中英文選單。",
+      en: "A third-person Unity boss fight playable in the browser: first survive the room's floor signals, then deliberately trigger them to break the guardian's crests.",
+      zh: "可在瀏覽器遊玩的 Unity 第三人稱 Boss 戰：第一次學會避開房間地面的神經，第二次主動觸發它們，擊破巨像身上的紋章。",
     },
     contribution: {
       en: "Developed and integrated combat, presentation and localization with AI assistance; added a WebGL delivery workflow and leaderboard retry handling.",
       zh: "在 AI 輔助下開發並整合戰鬥、演出與多語系功能，加入 WebGL 建置流程，並處理排行榜請求失敗後的重試。",
     },
     kind: {
-      en: "Personal game prototype",
-      zh: "個人遊戲原型",
+      en: "Personal course game jam",
+      zh: "個人課程 Game Jam 作品",
     },
     stack: ["Unity 6", "C#", "URP", "Unity Localization", "WebGL"],
     sourceLabel: {
-      en: "Private source · Prototype",
-      zh: "原始碼未公開・原型作品",
+      en: "Private source · Playable on itch.io",
+      zh: "原始碼未公開・可在 itch.io 遊玩",
     },
+    demo: "https://cdytim630.itch.io/sword-art-onemore-time-beta",
   },
   {
     id: "2048-browser-game",
