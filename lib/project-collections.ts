@@ -176,8 +176,8 @@ export const projectGalleryMeta: Record<string, GalleryMeta> = {
     category: "play",
     mark: "↻",
     teaser: {
-      en: "Dodge, counter, and give the boss one more try.",
-      zh: "以閃避反擊與頭目戰為核心的動作遊戲原型。",
+      en: "First, survive the room. Then, use it.",
+      zh: "第一次避開房間的神經，第二次利用它們。",
     },
   },
   "2048-browser-game": {

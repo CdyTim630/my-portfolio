@@ -20,3 +20,7 @@ Seven commits in the current repository history are authored by CdyTim. The impo
 ## Publication decision
 
 The user explicitly supplied this project for portfolio inclusion. Publish a brief original bilingual description and the technologies used. Keep the repository private; show “Private source · Prototype” instead of a broken public source link. Do not copy assets, screenshots, source code, internal service IDs or credentials. Do not claim measured FPS, production readiness, completed distribution rights, cloud CI success or a live demo.
+
+### Update 2026-12-02: public itch.io release
+
+The owner published the game as **Sword Art One More Time** at https://cdytim630.itch.io/sword-art-onemore-time-beta (HTML5, Unity, AI disclosure: code, graphics, text) and asked for the portfolio entry to be renamed and linked. The portfolio now shows that public demo and the owner-supplied cover, which the itch.io page describes as an AI-assisted promotional illustration, not gameplay. The page's own framing is kept: a personal course game jam on the theme "One More Time", and an unofficial, non-commercial fan learning work not affiliated with the Sword Art Online rights holders. The repository stays private, and no source, internal IDs or other private assets are published.

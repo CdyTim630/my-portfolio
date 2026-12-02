@@ -845,8 +845,12 @@ export const archiveProjectNarratives: Record<string, ProjectNarrative> = {
         title: t("What the game is", "這是什麼遊戲"),
         paragraphs: [
           t(
-            "One More Time is a third-person action-game prototype built in Unity. Its core is a repeatable combat encounter: observe a boss, time a dodge and use the opening to counterattack. Camera and presentation work help make those combat states readable.",
-            "One More Time 是以 Unity 製作的第三人稱動作遊戲原型，核心是可以反覆挑戰的戰鬥：觀察頭目、抓準閃避時機，再利用空檔反擊。鏡頭和演出則協助玩家讀懂戰鬥狀態。",
+            "Sword Art One More Time is a single-player, third-person boss fight built in Unity for a personal course game jam with the theme “One More Time”. The player climbs the stairs, wakes a stone guardian and discovers that the real enemy is the room itself. A run takes about three to five minutes and is playable in desktop Chrome on itch.io.",
+            "Sword Art One More Time 是以 Unity 製作的單人第三人稱 Boss 戰，來自主題為「One More Time」的個人課程 Game Jam。玩家走上階梯、喚醒巨像，才發現真正的敵人是腳下的整座房間。一輪挑戰約三到五分鐘，可在 itch.io 用桌面版 Chrome 遊玩。",
+          ),
+          t(
+            "The theme drives the design: the same room, floor signals and attack patterns appear twice. In the first phase the player learns to read and dodge them; in the second, the player deliberately triggers the right limb, dodges it and uses its recovery to break the crest. What changes is the player's understanding, not the character's stats.",
+            "主題直接決定了設計：同一座房間、同樣的地面神經和攻擊規律會出現兩次。第一階段玩家學會辨識並閃避；第二階段則要主動觸發正確的肢體，閃過攻擊後趁收招擊破紋章。改變的是玩家的理解，而不是角色能力。",
           ),
         ],
       },
@@ -855,8 +859,8 @@ export const archiveProjectNarratives: Record<string, ProjectNarrative> = {
         title: t("Implemented systems", "已整合的系統"),
         paragraphs: [
           t(
-            "The reviewed source combines movement/combat, timed dodge/counter windows, a staged boss encounter, camera coordination and bilingual menus. A leaderboard component and WebGL delivery configuration connect the game to a possible distribution workflow.",
-            "已檢視的程式串起移動與戰鬥、閃避反擊時機、多階段頭目戰、鏡頭協調及中英文選單，並包含排行榜元件與 WebGL 交付設定，銜接未來的發布流程。",
+            "The game combines movement and combat, timed dodge/counter windows, a two-phase boss encounter, camera coordination and bilingual menus. Players choose a one-handed sword (optionally with a shield) or dual blades and one of three difficulties, and a global leaderboard ranks the fastest clear for each difficulty.",
+            "遊戲串起移動與戰鬥、閃避反擊時機、兩階段 Boss 戰、鏡頭協調及中英文選單。玩家可選單手劍（可加盾）或雙刀與三種難度，全球排行榜依各難度的最快通關時間排序。",
           ),
         ],
         bullets: [
@@ -893,8 +897,8 @@ export const archiveProjectNarratives: Record<string, ProjectNarrative> = {
         title: t("My contribution", "我負責的部分"),
         paragraphs: [
           t(
-            "I developed and integrated the personal prototype with AI assistance, connecting combat, presentation and localization, and adding WebGL delivery work and leaderboard retries. Imported art, animation, audio and third-party packages are not claimed as assets I created.",
-            "我在 AI 輔助下開發及整合這個個人原型，串起戰鬥、演出與多語系功能，並加入 WebGL 交付與排行榜重試。匯入的美術、動畫、音效及第三方套件，不會被當成我自行創作的素材。",
+            "I developed and integrated this personal project with AI assistance, connecting combat, presentation and localization, and adding WebGL delivery to itch.io and leaderboard retries. Imported characters, animation, music and third-party packages are not claimed as assets I created.",
+            "我在 AI 輔助下開發及整合這個個人作品，串起戰鬥、演出與多語系功能，並完成 itch.io 的 WebGL 發佈與排行榜重試。匯入的角色、動畫、音樂及第三方套件，不會被當成我自行創作的素材。",
           ),
         ],
       },
@@ -903,8 +907,12 @@ export const archiveProjectNarratives: Record<string, ProjectNarrative> = {
         title: t("Prototype and publication limits", "原型與公開限制"),
         paragraphs: [
           t(
-            "The source is private and no proprietary assets or screenshots are copied into this site. Full playthrough, cloud build success and performance were not independently verified. Leaderboard scores are client-reported, so retry support should not be confused with anti-cheat validation.",
-            "原始碼未公開，作品集不複製私人素材或截圖。目前沒有重新驗證完整遊玩流程、雲端建置與效能；排行榜分數由客戶端回報，重試機制也不等同防作弊驗證。",
+            "This is an unofficial, non-commercial fan learning project and is not affiliated with the Sword Art Online rights holders; character, music and other third-party assets belong to their creators. The source stays private, and the cover shown here is an AI-assisted promotional illustration rather than gameplay.",
+            "這是非官方、非商業的同人學習作品，與 Sword Art Online 權利方無關；角色、音樂與其他第三方素材的權利屬於原作者。原始碼不公開，這裡的封面是 AI 輔助宣傳插畫，不是實機畫面。",
+          ),
+          t(
+            "The game targets desktop Chrome with keyboard and mouse. Performance across browsers was not independently measured. Leaderboard times are client-reported, so retry support should not be confused with anti-cheat validation.",
+            "遊戲以桌面版 Chrome、鍵盤與滑鼠為主，不同瀏覽器的效能沒有另外測量。排行榜時間由客戶端回報，重試機制也不等同防作弊驗證。",
           ),
         ],
       },
@@ -913,10 +921,20 @@ export const archiveProjectNarratives: Record<string, ProjectNarrative> = {
         title: t("What I learned", "心得與後續方向"),
         paragraphs: [
           t(
-            "Combat interaction depends on several systems agreeing on timing. Further work would test dodge windows and boss-phase transitions, validate interrupted leaderboard requests and complete browser-build, readability and asset-rights checks before a public release.",
-            "戰鬥手感需要不同系統對時機有一致理解。後續會測試閃避窗口、頭目階段轉換和排行榜請求中斷，並在公開發布前完成瀏覽器版本、可讀性與素材授權檢查。",
+            "Combat feel depends on several systems agreeing on timing, and a jam theme works best when it changes how the player thinks rather than just adding another round. Further work would add tests for dodge windows and phase transitions, make the floor-signal colours easier to read for new players and validate interrupted leaderboard requests.",
+            "戰鬥手感需要不同系統對時機有一致理解；Game Jam 主題最有力的用法，是改變玩家的思考方式，而不只是多打一輪。後續會為閃避窗口和階段轉換加入測試，讓新玩家更容易看懂地面神經的顏色，並驗證排行榜請求中斷的情況。",
           ),
         ],
+      },
+    ],
+    evidence: [
+      {
+        label: t("Play on itch.io", "在 itch.io 遊玩"),
+        url: "https://cdytim630.itch.io/sword-art-onemore-time-beta",
+        detail: t(
+          "Public HTML5 build with controls, rules, credits and AI disclosure.",
+          "公開的 HTML5 版本，附操作說明、玩法、製作名單與 AI 使用聲明。",
+        ),
       },
     ],
   },

@@ -70,7 +70,7 @@ describe("complete project explanations", () => {
   });
 
   it("keeps private source, assets and live destinations out of private-project pages", () => {
-    for (const slug of ["internship-radar", "pdao-2026", "one-more-time"]) {
+    for (const slug of ["internship-radar", "pdao-2026"]) {
       const document = seedProjectDocuments.find(
         (entry) => entry.slug === slug,
       )!;
@@ -79,5 +79,14 @@ describe("complete project explanations", () => {
       expect(document.en.images).toEqual([]);
       expect(document.en.demo).toBeUndefined();
     }
+    // Public itch.io release with owner-supplied key art; the source stays private.
+    const game = seedProjectDocuments.find(
+      (entry) => entry.slug === "one-more-time",
+    )!.en;
+    expect(game.repository).toBe("");
+    expect(game.evidence.every((item) => item.url.startsWith("https://cdytim630.itch.io/"))).toBe(true);
+    expect(game.images.map((image) => image.src)).toEqual([
+      "/projects/captures/sword-art-one-more-time-cover.webp",
+    ]);
   });
 });

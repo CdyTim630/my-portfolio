@@ -105,6 +105,19 @@ export const reviewedProjectMedia: Record<string, Capture[]> = {
       ),
     },
   ],
+  "one-more-time": [
+    {
+      src: "/projects/captures/sword-art-one-more-time-cover.webp",
+      alt: t(
+        "Sword Art One More Time key art: a dual-wielding swordsman facing a giant stone guardian in a glowing arena",
+        "Sword Art One More Time 宣傳圖：雙劍角色面對發光場地中的巨大石像守衛",
+      ),
+      caption: t(
+        "AI-assisted promotional illustration supplied by the owner, also used on the itch.io page. Not a gameplay screenshot.",
+        "作者提供的 AI 輔助宣傳插畫，與 itch.io 頁面使用的封面相同；不是實機遊戲畫面。",
+      ),
+    },
+  ],
   "god-chose-chicken": [
     {
       src: "/projects/captures/god-chose-chicken-cover.webp",

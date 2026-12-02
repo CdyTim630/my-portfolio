@@ -46,8 +46,14 @@ describe("archive content and primary categories", () => {
       expect(project).toBeDefined();
       expect(project.repository).toBeUndefined();
       expect(project.evidence).toBeUndefined();
-      expect(project.demo).toBeUndefined();
       expect(project.sourceLabel?.en).toMatch(/private/i);
     }
+    for (const id of ["internship-radar", "pdao-2026"]) {
+      expect(additionalProjects.find(project => project.id === id)!.demo).toBeUndefined();
+    }
+    // The owner published this game on itch.io; only the source stays private.
+    expect(additionalProjects.find(project => project.id === "one-more-time")!.demo).toBe(
+      "https://cdytim630.itch.io/sword-art-onemore-time-beta",
+    );
   });
 });
