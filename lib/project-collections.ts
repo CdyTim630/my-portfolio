@@ -164,6 +164,14 @@ export const projectGalleryMeta: Record<string, GalleryMeta> = {
       zh: "實作 Linux、網路設定與服務管理。",
     },
   },
+  "god-chose-chicken": {
+    category: "play",
+    mark: "✦",
+    teaser: {
+      en: "You can't fight. You can drop a banana peel.",
+      zh: "神不能下場，只能在對的時機丟下香蕉皮。",
+    },
+  },
   "one-more-time": {
     category: "play",
     mark: "↻",

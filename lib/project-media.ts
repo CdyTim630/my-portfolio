@@ -105,6 +105,19 @@ export const reviewedProjectMedia: Record<string, Capture[]> = {
       ),
     },
   ],
+  "god-chose-chicken": [
+    {
+      src: "/projects/captures/god-chose-chicken-cover.webp",
+      alt: t(
+        "God Chose Chicken key art: the chicken Jiahao on a farm beside two workers slipping on a banana peel",
+        "天選之雞宣傳圖：主角家豪站在農莊，旁邊兩名工人踩到香蕉皮滑倒",
+      ),
+      caption: t(
+        "Owner-supplied key art for the itch.io release, rendered from the game's 3D characters and scenes. Promotional image, not a gameplay screenshot.",
+        "作者提供的 itch.io 宣傳圖，角色與場景取自遊戲中的 3D 素材；這是宣傳圖，不是實際遊玩畫面。",
+      ),
+    },
+  ],
   "laughing-jianghu": [
     {
       src: "/projects/captures/jianghu-battle.webp",

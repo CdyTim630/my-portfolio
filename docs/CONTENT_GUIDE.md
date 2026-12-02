@@ -61,7 +61,7 @@ The archive shows short teasers and a few technology tags for scanning. Full con
 
 ## Detailed archive pages
 
-All 20 built-in project documents have substantive detail pages: eight full ten-section cases and twelve six-section project explanations. `archiveProject()` in `lib/project-cms-seeds.ts` applies the corresponding `archiveProjectNarratives` entry. Keep context, functionality, implementation, individual contribution, limitations and lessons specific to each work. Private entries can have no public evidence URL; do not invent one. CMS publications and tombstones override the built-in starting documents.
+All 21 built-in project documents have substantive detail pages: eight full ten-section cases and thirteen six-section project explanations. `archiveProject()` in `lib/project-cms-seeds.ts` applies the corresponding `archiveProjectNarratives` entry. Keep context, functionality, implementation, individual contribution, limitations and lessons specific to each work. Private entries can have no public evidence URL; do not invent one. CMS publications and tombstones override the built-in starting documents.
 
 ## Images, diagrams and demos
 

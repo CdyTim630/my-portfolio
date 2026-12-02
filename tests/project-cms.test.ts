@@ -15,11 +15,11 @@ import { isSafeProjectMediaUrl, parseProjectDocument, parseProjectMutation } fro
 function document() { return structuredClone(seedProjectDocuments[0]); }
 
 describe("project content validation", () => {
-  it("preserves all 20 reviewed works and their six current homepage picks", () => {
-    expect(seedProjectDocuments).toHaveLength(20);
-    expect(new Set(seedProjectDocuments.map((entry) => entry.slug)).size).toBe(20);
+  it("preserves all 21 reviewed works and their six current homepage picks", () => {
+    expect(seedProjectDocuments).toHaveLength(21);
+    expect(new Set(seedProjectDocuments.map((entry) => entry.slug)).size).toBe(21);
     expect(seedProjectDocuments.filter((entry) => entry.listed)).toHaveLength(8);
-    expect(seedProjectDocuments.filter((entry) => entry.archived)).toHaveLength(17);
+    expect(seedProjectDocuments.filter((entry) => entry.archived)).toHaveLength(18);
     expect(seedProjectDocuments.filter((entry) => entry.en.featured)).toHaveLength(6);
     for (const entry of seedProjectDocuments) expect(() => parseProjectDocument(entry, true)).not.toThrow();
   });
@@ -103,7 +103,7 @@ describe("project publication boundary", () => {
 
   it("uses reviewed seeds before the CMS is configured", async () => {
     vi.mocked(createPublicClient).mockReturnValue(null);
-    expect(await getPublicProjectDocuments()).toHaveLength(20);
+    expect(await getPublicProjectDocuments()).toHaveLength(21);
   });
 
   it("keeps draft edits separate from current live content", () => {
@@ -119,7 +119,7 @@ describe("project publication boundary", () => {
   it("never resurrects tombstoned or corrupt seed records", () => {
     const [first, second] = seedProjectDocuments;
     const published = mergePublicProjectRows([{ slug: first.slug, content: null }, { slug: second.slug, content: { invalid: true } }]);
-    expect(published).toHaveLength(18);
+    expect(published).toHaveLength(19);
     expect(published.some((entry) => entry.slug === first.slug || entry.slug === second.slug)).toBe(false);
     const entry = createProjectAdminEntry(first.slug, { slug: first.slug, content: first }, { slug: first.slug, content: null });
     expect(entry?.status).toBe("unpublished");
@@ -136,10 +136,10 @@ describe("project publication boundary", () => {
   it("allows seeds when the project tables have not been installed", async () => {
     const client = { from: () => ({ select: () => Promise.resolve({ data: null, error: { code: "PGRST205" } }) }) };
     vi.mocked(createPublicClient).mockReturnValue(client as unknown as NonNullable<ReturnType<typeof createPublicClient>>);
-    expect(await getPublicProjectDocuments()).toHaveLength(20);
+    expect(await getPublicProjectDocuments()).toHaveLength(21);
     const catalog = await getAdminProjectCatalog(client as unknown as Parameters<typeof getAdminProjectCatalog>[0]);
     expect(catalog.available).toBe(false);
-    expect(catalog.entries).toHaveLength(20);
+    expect(catalog.entries).toHaveLength(21);
   });
 
   it("includes new draft-only records in admin catalogs without making them public", async () => {

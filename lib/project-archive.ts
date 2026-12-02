@@ -370,6 +370,30 @@ export const additionalProjects: AdditionalProject[] = [
     },
   },
   {
+    id: "god-chose-chicken",
+    title: {
+      en: "God Chose Chicken",
+      zh: "天選之雞｜家豪的大冒險",
+    },
+    summary: {
+      en: "A four-person Godot web game: a god who cannot fight drops feed, banana peels and boulders to steer a chicken through 19 comedy puzzle stages.",
+      zh: "四人小組以 Godot 4.7 製作的網頁 3D 喜劇解謎遊戲。玩家扮演不能下場的神，丟下飼料、香蕉皮與巨石，引導一隻不會飛的雞闖過五座島、19 個小關。",
+    },
+    contribution: {
+      en: "Built the farm hub, world map, title and story cutscenes, tutorial, shop and wardrobe, the Ice and Heaven chapters and forest art; owned the itch.io web release and performance work.",
+      zh: "負責主島農莊與世界地圖、標題與劇情動畫、新手教學、商店與衣櫃、冰羽踏雪與丹穴山海兩個大關、森林場景美術，以及網頁版發佈與效能優化。",
+    },
+    kind: {
+      en: "Game design course · Team of four",
+      zh: "遊戲設計課程 · 四人小組",
+    },
+    stack: ["Godot 4.7", "GDScript", "GDShader", "Blender", "Web export"],
+    repository: "https://github.com/yoyoliu0927/funny-battle_3d",
+    evidence:
+      "https://github.com/yoyoliu0927/funny-battle_3d/tree/d823d4526208c7bc58b111ab97782e1cbeeee37b",
+    demo: "https://cdytim630.itch.io/god-chose-chicken",
+  },
+  {
     id: "one-more-time",
     title: {
       en: "One More Time",

@@ -30,9 +30,9 @@ Open <http://localhost:3000> for the personal website or <http://localhost:3000/
 - Metadata, canonical links, social previews, structured data, sitemap, robots rules, and optimized local images.
 - Typed request validation, trusted administrator authorization, failure states, automated tests, GitHub Actions, and a standalone Docker build.
 
-The curated catalog contains **20 distinct works with detailed bilingual pages, including 8 full case studies and a 17-entry categorized archive**. Five archive projects—SIGmile, ToMyBaby, Algorithm Visualizer, the Jenkins delivery pipeline and NTU Water Risk Map—also have complete cases. All six homepage highlights link to dedicated ten-section articles. Source status and personal contributions are explicit. The read-only review covered 34 accessible repositories.
+The curated catalog contains **21 distinct works with detailed bilingual pages, including 8 full case studies and an 18-entry categorized archive**. Five archive projects—SIGmile, ToMyBaby, Algorithm Visualizer, the Jenkins delivery pipeline and NTU Water Risk Map—also have complete cases. All six homepage highlights link to dedicated ten-section articles. Source status and personal contributions are explicit. The read-only review covered 34 accessible repositories.
 
-The compact **文 A** button switches between English and Traditional Chinese on `/portfolio`, `/projects`, and project pages. The portfolio interface, all 20 detailed project pages, and the secondary project archive support both languages. Explicit `?lang=en` or `?lang=zh-TW` links take precedence over the saved `portfolio-locale` cookie, so links are shareable and language selection works without JavaScript. The personal website, Blog, existing CMS entries, and administrator content retain their original wording.
+The compact **文 A** button switches between English and Traditional Chinese on `/portfolio`, `/projects`, and project pages. The portfolio interface, all 21 detailed project pages, and the secondary project archive support both languages. Explicit `?lang=en` or `?lang=zh-TW` links take precedence over the saved `portfolio-locale` cookie, so links are shareable and language selection works without JavaScript. The personal website, Blog, existing CMS entries, and administrator content retain their original wording.
 
 For a local project editor without Supabase, enable the development workspace in `.env.local` and run `npm run dev:local`. `/login` provides **進入本機後台**; drafts and local publications persist in the ignored `.local-data/projects.json`. Production builds keep this workspace disabled. Setup and storage details are in [作品工作室](docs/PROJECT_STUDIO.md#本機試用).
 
@@ -104,7 +104,7 @@ NEXT_PUBLIC_SUPABASE_URL= NEXT_PUBLIC_SUPABASE_ANON_KEY= npm run build
 npm run test:e2e
 ```
 
-Playwright starts an isolated server at `127.0.0.1:3100`; keep that port free. It does not stop the development server on port 3000. The suite covers 360px, 390px, 768px, and 1440px widths, personal-site → portfolio → personal-site navigation, independent theme/style state, complete bilingual case studies, archive category counts and scoped search, disclosure content/source links, language persistence and explicit URL precedence, keyboard navigation, loaded-font overflow, all 20 works readable without JavaScript, metadata, CMS outage states, and safe API failures. Screenshots/traces are in ignored `test-results/` and `playwright-report/` folders.
+Playwright starts an isolated server at `127.0.0.1:3100`; keep that port free. It does not stop the development server on port 3000. The suite covers 360px, 390px, 768px, and 1440px widths, personal-site → portfolio → personal-site navigation, independent theme/style state, complete bilingual case studies, archive category counts and scoped search, disclosure content/source links, language persistence and explicit URL precedence, keyboard navigation, loaded-font overflow, all 21 works readable without JavaScript, metadata, CMS outage states, and safe API failures. Screenshots/traces are in ignored `test-results/` and `playwright-report/` folders.
 
 Unit/component tests exercise input boundaries, mass-assignment prevention, trusted admin claims, public credential handling, CMS fallbacks, the shared Markdown renderer's XSS defense, case-study integrity, filters, navigation, and theme persistence. Async Server Components are verified through browser journeys, following [Next.js testing guidance](https://nextjs.org/docs/app/guides/testing/vitest).
 
@@ -144,7 +144,7 @@ Rebuild after changing public environment values. The container listens on `0.0.
 
 ## Maintaining content
 
-The existing admin now includes **作品工作室** at `/admin/projects`: edit all 20 existing works or add a new one, with bilingual copy, sections, diagrams, media, placement, draft preview, and separate publish/unpublish actions. Apply `supabase-projects.sql` to the existing Supabase project to enable durable storage. See [Project Studio setup and publishing](docs/PROJECT_STUDIO.md). Public pages use published snapshots; saving a draft does not overwrite the current public version.
+The existing admin now includes **作品工作室** at `/admin/projects`: edit all 21 existing works or add a new one, with bilingual copy, sections, diagrams, media, placement, draft preview, and separate publish/unpublish actions. Apply `supabase-projects.sql` to the existing Supabase project to enable durable storage. See [Project Studio setup and publishing](docs/PROJECT_STUDIO.md). Public pages use published snapshots; saving a draft does not overwrite the current public version.
 
 Read [CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) before adding a case study. Keep individual contributions separate from team implementation, cite source evidence, and include only real media and verified links. Run `npm test` before publishing.
 
