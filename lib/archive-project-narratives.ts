@@ -920,15 +920,19 @@ export const archiveProjectNarratives: Record<string, ProjectNarrative> = {
       },
     ],
   },
-  "laughing-jianghu": {
+  "god-chose-chicken": {
     sections: [
       {
         id: "overview",
         title: t("What the game is", "這是什麼遊戲"),
         paragraphs: [
           t(
-            "Laughing Jianghu is a single-player strategy prototype about influencing a martial-arts tournament from behind the scenes. Instead of directly controlling a fighter, the player uses limited interventions to affect matches while managing suspicion.",
-            "笑嗷江糊：不講武德大會是一款單人策略原型，玩家從幕後影響武林賽事。你不是直接操作選手，而是在有限時機介入比賽，同時控制被懷疑的程度。",
+            "God Chose Chicken is a single-player 3D comedy puzzle game for the browser. Jiahao is a chicken who cannot fly; the player is the god who chose him but may not step in, so every stage is won by placing miracles — feed, banana peels, boulders and chapter-specific props — in the right place at the right time.",
+            "天選之雞｜家豪的大冒險是一款可以在瀏覽器遊玩的單人 3D 喜劇解謎遊戲。家豪是一隻不會飛的雞，玩家是選中牠、卻不能親自下場的神，只能在對的地方、對的時間降下飼料、香蕉皮、巨石和各大關的專屬道具，偷偷扳回局面。",
+          ),
+          t(
+            "The beta contains five islands, 19 stages and up to 57 stars, connected by a farm hub with fishing, a journal and a wardrobe. It was built by four students for a game design course and is playable on itch.io; the game text is Traditional Chinese only.",
+            "Beta 版共有五座島、19 個小關、最多 57 顆星，並由一座可以釣魚、翻手帳、換衣服的主島農莊串起來。這是四位同學在遊戲設計課程中的小組作品，已發佈在 itch.io，遊戲文字目前只有繁體中文。",
           ),
         ],
       },
@@ -937,26 +941,26 @@ export const archiveProjectNarratives: Record<string, ProjectNarrative> = {
         title: t("What the player does", "玩家怎麼玩"),
         paragraphs: [
           t(
-            "The player reviews the roster and commits to a tournament outcome, then chooses music, commentary and arena interventions at specific points. Those decisions change attack/defence conditions, but excessive interference raises suspicion and can override the ending.",
-            "玩家先查看選手並決定支持的賽果，再在指定時機選擇音樂、轉播與場地干預。選擇會影響攻防條件，但過度介入會提高懷疑值，甚至改變最後結局。",
+            "Each stage follows observe, prepare, start and retry. The player floats freely to study guard patrols and worker paths, sets up miracles while Jiahao waits, presses Enter to let him act, then resets with R to change one variable and try again.",
+            "每個小關都是「觀察、準備、開始、重試」的節奏。玩家先自由飄移，觀察守衛巡邏和工人的路線，趁家豪待命時佈置神蹟，按 Enter 讓牠自己行動，失敗就按 R 重置，改一個變因再試。",
           ),
           t(
-            "The tournament and settlement are simulated locally. The ledger and payouts are fictional game rules, not a real-money service. Replaying with a controlled seed helps inspect how an intervention changes the outcome.",
-            "賽事與結算都在本機模擬，帳本和賠付是遊戲中的虛構規則，沒有真實金錢交易。固定隨機種子後，可以重新觀察不同干預如何影響結果。",
+            "The northern chapters have no combat: guards and workers are toppled through ice, terrain, painted portals and mythical beasts. The southern chapters give Jiahao hearts and let him fight, so the player leads him with feed and peels while triggering forest, fire, water and fortress mechanisms.",
+            "北方的大關沒有戰鬥，要靠冰面、地形、畫門和神獸把人「整倒」；南方的大關則讓家豪有血量、會自己出手，玩家用飼料和香蕉皮牽著牠走，再配合森林、火、水和要塞的機關補一手。",
           ),
         ],
       },
       {
         id: "implementation",
-        title: t("Simulation and presentation", "模擬與畫面如何分工"),
+        title: t("How it is built", "技術實作"),
         paragraphs: [
           t(
-            "Godot/GDScript separates the seeded tournament model from UI, arena drawing and audio. game_model.gd owns combat phases, intervention effects, suspicion and settlement; other scripts render the action, crossfade audio and handle cards and decision windows.",
-            "Godot／GDScript 將有隨機種子的賽事模型與 UI、場景繪製、音訊分開。game_model.gd 處理攻擊階段、干預效果、懷疑值與結算，其他腳本負責演出、音樂淡入淡出、卡片及決策視窗。",
+            "The Godot 4.7 project uses the GL Compatibility renderer so it can ship as a threadless HTML5 build on itch.io. Shared code — the battle engine, item library, world, UI and hub — lives under scripts/, while each chapter is a self-contained levels/<chapter>/ folder with its own stages, items, assets and credits. That split let four people work on five chapters in parallel without editing each other's files.",
+            "專案使用 Godot 4.7 的 GL Compatibility 渲染器，匯出成不需要執行緒的 HTML5 版本放上 itch.io。戰局引擎、道具庫、場地、介面與主島等共用程式放在 scripts/，每個大關則是獨立的 levels/<大關>/ 資料夾，包含小關、專屬道具、素材與來源清單。這樣的切分讓四個人能同時做五個大關，彼此不必改到對方的檔案。",
           ),
           t(
-            "The repository includes model/regression tests and a strategy test exploring reachable champions. Their presence makes the rule layer inspectable; previously reported pass totals are not treated as tests rerun by this portfolio.",
-            "儲存庫包含模型與回歸測試，以及探索可達冠軍結果的策略測試，讓規則層能被檢查；原 README 的通過數不會被當成這次作品集重新執行的結果。",
+            "Original models were generated with Blender scripts, textures and beast emblems were drawn programmatically, and toon, ice, sea, cloud and ink-mountain looks come from custom shaders. A headless smoke test loads every chapter and must report SMOKE: ALL PASS before a pull request.",
+            "自製模型用 Blender 腳本產生，冰面、雪地等貼圖和山海異獸紋章用程式繪製，卡通、冰面、海面、雲和水墨遠山則是自寫的著色器。專案有一支無畫面的冒煙測試，會載入每個大關，開 PR 前必須看到 SMOKE: ALL PASS。",
           ),
         ],
       },
@@ -965,18 +969,22 @@ export const archiveProjectNarratives: Record<string, ProjectNarrative> = {
         title: t("My contribution", "我負責的部分"),
         paragraphs: [
           t(
-            "I implemented simulation and game presentation, and integrated a collaborator's tournament UI and fighter-support charts. The asset ledger identifies AI-generated artwork, programmatically generated audio and a licensed font, so those sources remain distinct from code authorship.",
-            "我實作賽事模擬與遊戲呈現，並整合協作者完成的賽程 UI 和選手支持度圖表。素材清單也記錄 AI 生成美術、程式生成音訊與授權字型，這些來源會和程式貢獻分開說明。",
+            "Based on the team's commit-derived credits, I built the farm hub and world map, title screen and chapter opening/ending cutscenes, the tutorial, shop and wardrobe, the Ice and Heaven chapters and the forest scene art. I also owned the web release: shader pre-warming, automatic quality scaling, merging static meshes and splitting boot work, which cut the exported package from 123 MB to 33 MB and removed a nine-second startup freeze in Chrome.",
+            "依團隊根據提交紀錄整理的分工，我負責主島農莊與世界地圖、標題畫面與各大關的開場／結尾動畫、新手教學、商店與衣櫃、冰羽踏雪與丹穴山海兩個大關，以及森林場景美術。我也負責網頁版發佈：預熱著色器、依效能自動調整畫質、合併靜態模型並拆分開機流程，讓匯出包從 123 MB 降到 33 MB，並消除 Chrome 上約九秒的開機卡頓。",
+          ),
+          t(
+            "Teammates built the rest: yujuan the Human Fortress chapter and the shared battle UI and camera, Chi-Yu Liu the first prototype, the shared template and the Misty Maple chapter, and HippoInWindow20 the first version and mechanics of the forest chapter. The repository belongs to the team, and code was written with substantial Claude Code assistance, credited in the commit history.",
+            "其他部分由組員完成：yujuan 負責人類要塞與戰局共用介面、視角；劉起佑負責第一版原型、共用範本與霧山楓燃；HippoInWindow20 負責駁大莖森的初版與機制。儲存庫屬於整個團隊，程式開發過程大量使用 Claude Code 協助，提交紀錄中都有標註。",
           ),
         ],
       },
       {
         id: "tradeoffs",
-        title: t("Prototype boundaries", "目前範圍與限制"),
+        title: t("Scope and limits", "目前範圍與限制"),
         paragraphs: [
           t(
-            "The game is a small prototype, not a commercial or multiplayer release. Character motion is made from illustrated assets rather than a complete hand-drawn animation set. Deterministic tests help inspect rules but do not establish whether the timing, explanations and humour are clear to new players.",
-            "這是小型原型，並非商業或多人連線作品。角色動作由插圖變形呈現，不是一整套手繪逐格動畫。固定種子的測試能檢查規則，但不能取代新玩家對節奏、說明和笑點的實際體驗。",
+            "The game is a course beta, not a commercial release. It targets desktop browsers with keyboard and mouse only, and the text is not localized. The size and startup figures come from the team's own commit notes rather than a controlled benchmark. Worker expression sprites were made with an AI image tool and are labelled as AI-assisted on itch.io; third-party models, textures, fonts and music keep their original licences.",
+            "這是課程中的 Beta 版本，不是商業作品。目前只支援桌上型電腦瀏覽器的鍵盤與滑鼠，文字也還沒有多語系。檔案大小與開機時間來自團隊的提交說明，不是受控的效能測試。冰羽踏雪中工人的表情貼圖是用 AI 圖片工具產生，itch.io 頁面已標示 AI Assisted；第三方模型、貼圖、字型和音樂都保留原本的授權。",
           ),
         ],
       },
@@ -985,35 +993,35 @@ export const archiveProjectNarratives: Record<string, ProjectNarrative> = {
         title: t("What I learned", "心得與後續方向"),
         paragraphs: [
           t(
-            "Separating model and presentation makes it possible to verify a full tournament without depending on animation. Next I would use short playtests to improve the decision-window instructions and visual explanations, while keeping the underlying seeded scenarios reproducible.",
-            "把模型和演出分開後，就能不依賴動畫驗證完整賽程。下一步會透過短時間試玩，改善決策視窗說明與視覺提示，同時保留可重現的種子情境，方便回查問題。",
+            "Agreeing early on shared folders that nobody edits casually made a four-person, five-chapter project possible to merge. On the web, perceived quality depended as much on load hitches and shader compilation as on visuals. Next steps are playtest-driven hint tuning, gamepad or touch support and an English localization.",
+            "一開始就約定共用資料夾不隨便動，是四個人做五個大關還能順利合併的關鍵。在網頁上，玩家感受到的品質不只取決於畫面，也取決於載入卡頓和著色器編譯。下一步會根據試玩回饋調整提示，並考慮加入手把或觸控操作與英文版本。",
           ),
         ],
       },
     ],
     evidence: [
       {
-        label: t("Game rules and structure", "遊戲規則與結構"),
-        url: "https://github.com/CdyTim630/laughing-jianghu-godot/blob/92ab517cc5127c4e2345af4c263ffd88540a13dd/README.md",
+        label: t("Play on itch.io", "在 itch.io 遊玩"),
+        url: "https://cdytim630.itch.io/god-chose-chicken",
         detail: t(
-          "Tournament flow, interventions, source layout and export instructions.",
-          "賽事流程、干預機制、程式結構與匯出方式。",
+          "Public HTML5 beta build of all five chapters.",
+          "公開的 HTML5 Beta 版，五個大關都可以遊玩。",
         ),
       },
       {
-        label: t("Seeded simulation model", "隨機種子控制的模擬模型"),
-        url: "https://github.com/CdyTim630/laughing-jianghu-godot/blob/92ab517cc5127c4e2345af4c263ffd88540a13dd/scripts/game_model.gd",
+        label: t("README, team credits and licences", "README、團隊分工與授權"),
+        url: "https://github.com/yoyoliu0927/funny-battle_3d/blob/d823d4526208c7bc58b111ab97782e1cbeeee37b/README.md",
         detail: t(
-          "Rules, phase transitions, suspicion and settlement.",
-          "規則、階段轉換、懷疑值與結算。",
+          "Gameplay, controls, project structure, commit-derived team roles, AI use and third-party asset credits.",
+          "玩法、操作、專案結構、依提交紀錄整理的分工、AI 使用聲明與第三方素材來源。",
         ),
       },
       {
-        label: t("Asset provenance", "美術與音訊來源"),
-        url: "https://github.com/CdyTim630/laughing-jianghu-godot/blob/92ab517cc5127c4e2345af4c263ffd88540a13dd/LICENSES.md",
+        label: t("Team development rules", "團隊開發守則"),
+        url: "https://github.com/yoyoliu0927/funny-battle_3d/blob/d823d4526208c7bc58b111ab97782e1cbeeee37b/AGENTS.md",
         detail: t(
-          "AI artwork, generated audio and font attribution.",
-          "AI 美術、生成音訊與字型的來源說明。",
+          "Shared-versus-chapter folder ownership and the smoke-test requirement.",
+          "共用資料夾與各大關資料夾的分工規則，以及冒煙測試要求。",
         ),
       },
     ],

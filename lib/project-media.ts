@@ -105,16 +105,16 @@ export const reviewedProjectMedia: Record<string, Capture[]> = {
       ),
     },
   ],
-  "laughing-jianghu": [
+  "god-chose-chicken": [
     {
-      src: "/projects/captures/jianghu-battle.webp",
+      src: "/projects/captures/god-chose-chicken-cover.webp",
       alt: t(
-        "Rendered tournament battle with fighter status, music and commentary controls",
-        "實際渲染的賽事戰鬥、選手狀態與音樂和轉播控制",
+        "God Chose Chicken key art: the chicken Jiahao on a farm beside two workers slipping on a banana peel",
+        "天選之雞宣傳圖：主角家豪站在農莊，旁邊兩名工人踩到香蕉皮滑倒",
       ),
       caption: t(
-        "Original docs/battle-preview.png at 92ab517. AI artwork and other asset credits appear in the project's LICENSES.md.",
-        "儲存庫原始渲染圖 docs/battle-preview.png（92ab517），AI 美術及其他素材來源見專案 LICENSES.md。",
+        "Owner-supplied key art for the itch.io release, rendered from the game's 3D characters and scenes. Promotional image, not a gameplay screenshot.",
+        "作者提供的 itch.io 宣傳圖，角色與場景取自遊戲中的 3D 素材；這是宣傳圖，不是實際遊玩畫面。",
       ),
     },
   ],

@@ -164,20 +164,20 @@ export const projectGalleryMeta: Record<string, GalleryMeta> = {
       zh: "實作 Linux、網路設定與服務管理。",
     },
   },
+  "god-chose-chicken": {
+    category: "play",
+    mark: "✦",
+    teaser: {
+      en: "You can't fight. You can drop a banana peel.",
+      zh: "神不能下場，只能在對的時機丟下香蕉皮。",
+    },
+  },
   "one-more-time": {
     category: "play",
     mark: "↻",
     teaser: {
       en: "Dodge, counter, and give the boss one more try.",
       zh: "以閃避反擊與頭目戰為核心的動作遊戲原型。",
-    },
-  },
-  "laughing-jianghu": {
-    category: "play",
-    mark: "⚑",
-    teaser: {
-      en: "A tournament where timing changes the story.",
-      zh: "透過限時干預，影響武林大會的比賽結果。",
     },
   },
   "2048-browser-game": {

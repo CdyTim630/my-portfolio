@@ -15,7 +15,7 @@ The new content supplies starting documents to the existing project CMS. Publish
 
 ## Real UI imagery
 
-Nine new screenshots across seven works are registered in `lib/project-media.ts`: NTU Water Risk Map (two), Algorithm Visualizer, ToMyBaby, NTU IM website, 2048, the meal optimizer (two), and Laughing Jianghu. Five were captured from public deployed pages on 2026-10-16; four come from committed report/game screenshots. Image provenance and boundaries are recorded in [SOURCE.md](../public/projects/captures/SOURCE.md).
+Eight new screenshots across six works are registered in `lib/project-media.ts`: NTU Water Risk Map (two), Algorithm Visualizer, ToMyBaby, NTU IM website, 2048, and the meal optimizer (two). Five were captured from public deployed pages on 2026-10-16; three come from committed report screenshots. Image provenance and boundaries are recorded in [SOURCE.md](../public/projects/captures/SOURCE.md).
 
 Images are local WebP files (maximum 1440px wide), with descriptive alt text and bilingual captions. The first image becomes the project cover. A native screenshot disclosure exposes larger captures and provenance without requiring JavaScript. Report-backed projects also receive a direct **Read full report / 閱讀完整報告** action.
 
