@@ -320,8 +320,8 @@ export const additionalProjects: AdditionalProject[] = [
   {
     id: "ntu-im-orientation-2025",
     title: {
-      en: "NTU IM Orientation Camp 2025",
-      zh: "2025 台大資管迎新宿營",
+      en: "NTU IM Orientation Camp 2025 · Deputy Coordinator",
+      zh: "2025 台大資管迎新宿營副召",
     },
     summary: {
       en: "Website coordination alongside the planning and on-site delivery of a departmental orientation camp.",

@@ -739,8 +739,8 @@ export const archiveProjectNarratives: Record<string, ProjectNarrative> = {
         title: t("Evidence and current availability", "資料來源與網站狀態"),
         paragraphs: [
           t(
-            "The role and website address come from the supplied résumé. The website's domain could not be resolved during the October 2026 capture attempt, so no broken-page screenshot is used and current service availability is not promised.",
-            "經歷與網站網址來自個人履歷。2026 年 10 月擷取時，網站網域無法解析，因此不放入錯誤頁截圖，也不保證目前仍可連線。",
+            "The role and website address come from the supplied résumé, and the group photo was supplied by the owner. The website's domain could not be resolved during the October 2026 capture attempt, so no website screenshot is used and current service availability is not promised.",
+            "經歷與網站網址來自個人履歷，大合照由作者提供。2026 年 10 月擷取時，網站網域無法解析，因此不放網站截圖，也不保證目前仍可連線。",
           ),
         ],
       },

@@ -5,6 +5,19 @@ type Capture = { src: string; alt: ProjectCopy; caption: ProjectCopy };
 
 /** Actual UI only. Capture dates, source revisions and boundaries: public/projects/captures/SOURCE.md. */
 export const reviewedProjectMedia: Record<string, Capture[]> = {
+  "ntu-im-orientation-2025": [
+    {
+      src: "/projects/captures/ntu-im-orientation-2025-camp.webp",
+      alt: t(
+        "Group photo of the 2025 NTU IM orientation camp: participants and staff in camp T-shirts holding up team signs",
+        "2025 台大資管迎新宿營大合照：學員與工作人員穿著營服，舉著各小隊的隊牌",
+      ),
+      caption: t(
+        "Group photo of camp participants and organizers, supplied by the owner.",
+        "作者提供的宿營學員與工作人員大合照。",
+      ),
+    },
+  ],
   "ntu-water-risk-map": [
     {
       src: "/projects/ntu-water-map/route.webp",
