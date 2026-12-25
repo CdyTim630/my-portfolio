@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SpotifyEmbed from "@/components/SpotifyEmbed";
 import ShareAndComments from "@/components/ShareAndComments";
-import { getPublishedPost } from "@/lib/public-content";
+import { getMediumUrl, getPublishedPost } from "@/lib/public-content";
 import { calculateReadTime } from "@/lib/reading-time";
 import type { Metadata } from "next";
 import { getResumeUrl } from "@/lib/site-settings";
@@ -74,6 +74,8 @@ export default async function BlogPostPage({
   if (!post) {
     notFound();
   }
+
+  const mediumUrl = await getMediumUrl(post.id);
 
   return (
     <main
@@ -166,9 +168,22 @@ export default async function BlogPostPage({
             <MarkdownContent>{post.content}</MarkdownContent>
           </div>
 
-          {/* Share and Comments Section */}
-          <ShareAndComments postId={post.id} postTitle={post.title} />
         </article>
+
+        {/* Kept outside <article> so importers such as Medium only pick up the writing. */}
+        {mediumUrl && (
+          <p className="mt-10">
+            <a
+              href={mediumUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--home-primary)] hover:underline"
+            >
+              也可以在 Medium 閱讀這篇文章 ↗
+            </a>
+          </p>
+        )}
+        <ShareAndComments postId={post.id} postTitle={post.title} />
 
         {/* Footer */}
         <footer className="mt-20 border-t border-[var(--home-border)] py-8 text-center text-sm text-[var(--home-muted)]">
