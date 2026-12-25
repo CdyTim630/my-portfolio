@@ -42,3 +42,51 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # Every failure (timeouts included) is reported; successes only on main.
+  # A run replaced by a newer commit is cancelled and stays silent.
+  notify:
+    needs: verify
+    if: ${{ !cancelled() && (needs.verify.result != 'success' || github.ref == 'refs/heads/main') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Send result to Discord
+        # Event text reaches the script only as environment data, never as shell code.
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RESULT: ${{ needs.verify.result }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          CHANGE: ${{ github.event.pull_request.title || github.event.head_commit.message || 'Manual run' }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          ACTOR: ${{ github.actor }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # Forks and Dependabot do not receive repository secrets.
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "::notice::DISCORD_WEBHOOK_URL is not available; skipping the Discord notification."
+            exit 0
+          fi
+          jq -n '
+            (env.RESULT == "success") as $ok
+            | {
+                allowed_mentions: { parse: [] },
+                embeds: [{
+                  title: (if $ok then "✅ CI 通過" else "❌ CI 失敗" end),
+                  url: env.RUN_URL,
+                  description: (env.CHANGE | split("\n")[0] | .[0:300]),
+                  color: (if $ok then 3066993 else 15158332 end),
+                  fields: [
+                    { name: "分支", value: (env.BRANCH[0:200] + (if env.PR_NUMBER != "" then " (PR #" + env.PR_NUMBER + ")" else "" end)), inline: true },
+                    { name: "觸發者", value: env.ACTOR, inline: true },
+                    { name: "CI 紀錄", value: ("[查看詳細結果](" + env.RUN_URL + ")") }
+                  ],
+                  footer: { text: env.REPOSITORY }
+                }]
+              }' > payload.json
+          # A Discord outage must not turn a passing build red.
+          curl --silent --show-error --fail --retry 3 --max-time 20 \
+            -H "Content-Type: application/json" --data @payload.json "$DISCORD_WEBHOOK_URL" \
+            || echo "::warning::The Discord notification could not be sent."
