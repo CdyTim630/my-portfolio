@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { createPublicClient } from "./supabase/public";
+import { isMediumStoryUrl } from "./medium";
 import { parsePositiveId } from "./validation";
 
 export interface PublicPost {
@@ -69,3 +70,16 @@ export const getPublishedPost = cache(async (id: string): Promise<{ post: Public
     return { post: data as PublicPost | null, available: !error };
   } catch { return { post: null, available: false }; }
 });
+
+/**
+ * Queried apart from the article so that a database without the medium_url column
+ * (supabase-posts-medium.sql not applied yet) only hides this link, not the post.
+ */
+export async function getMediumUrl(postId: number): Promise<string | null> {
+  const supabase = createPublicClient();
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.from("posts").select("medium_url").eq("id", postId).eq("published", true).maybeSingle();
+    return isMediumStoryUrl(data?.medium_url) ? data.medium_url : null;
+  } catch { return null; }
+}

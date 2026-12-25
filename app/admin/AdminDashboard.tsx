@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { User } from "@supabase/supabase-js";
+import MediumPanel from "./MediumPanel";
 
 interface Post {
   id: number;
@@ -15,6 +16,7 @@ interface Post {
   created_at: string;
   category?: string;
   spotify_track_id?: string;
+  medium_url?: string | null;
 }
 
 interface AdminDashboardProps {
@@ -32,6 +34,7 @@ export default function AdminDashboard({
 }: AdminDashboardProps) {
   const router = useRouter();
   const [posts, setPosts] = useState(initialPosts);
+  const [mediumPostId, setMediumPostId] = useState<number | null>(null);
 
   async function handleLogout() {
     const supabase = createClient();
@@ -307,9 +310,9 @@ export default function AdminDashboard({
             <div className="divide-y divide-[#18181B]/10">
               {posts.map((post) => (
                 <div key={post.id} className="p-6 transition-colors hover:bg-[#F4F4F5]/50">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="mb-2 flex items-center gap-3">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0 flex-1 basis-64">
+                      <div className="mb-2 flex flex-wrap items-center gap-3">
                         <h3 className="text-lg font-semibold text-[#09090B]">{post.title}</h3>
                         <span
                           className={`rounded-full px-2 py-0.5 text-xs font-medium ${
@@ -323,6 +326,16 @@ export default function AdminDashboard({
                             {post.category}
                           </span>
                         )}
+                        {post.medium_url && (
+                          <a
+                            href={post.medium_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-full bg-[#18181B] px-2 py-0.5 text-xs font-medium text-white hover:bg-[#3F3F46]"
+                          >
+                            Medium ↗
+                          </a>
+                        )}
                       </div>
                       <p className="mb-2 text-sm text-[#71717A]">/blog/{post.id}</p>
                       <p className="text-sm text-[#3F3F46]">
@@ -333,7 +346,16 @@ export default function AdminDashboard({
                         })}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {post.published && (
+                        <button
+                          onClick={() => setMediumPostId(mediumPostId === post.id ? null : post.id)}
+                          aria-expanded={mediumPostId === post.id}
+                          className="cursor-pointer rounded-lg bg-[#18181B] px-3 py-1.5 text-sm font-medium text-white transition-all duration-200 hover:bg-[#3F3F46]"
+                        >
+                          {post.medium_url ? "Medium 設定" : "發到 Medium"}
+                        </button>
+                      )}
                       <button
                         onClick={() => togglePublish(post.id, post.published)}
                         className={`cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
@@ -358,6 +380,14 @@ export default function AdminDashboard({
                       </button>
                     </div>
                   </div>
+                  {post.published && mediumPostId === post.id && (
+                    <MediumPanel
+                      post={post}
+                      onSaved={(medium_url) =>
+                        setPosts((current) => current.map((p) => (p.id === post.id ? { ...p, medium_url } : p)))
+                      }
+                    />
+                  )}
                 </div>
               ))}
             </div>
