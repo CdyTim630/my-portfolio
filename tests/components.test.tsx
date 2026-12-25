@@ -90,7 +90,7 @@ describe("theme preference", () => {
     localStorage.setItem("personal-theme-mode", "color");
     const { container } = render(<HomeThemeSwitcher><p>Portfolio content</p></HomeThemeSwitcher>);
     await waitFor(() => expect(container.querySelector(".home-theme")).toHaveAttribute("data-mode", "dark"));
-    expect(document.documentElement.style.colorScheme).toBe("dark");
+    await waitFor(() => expect(document.documentElement.style.colorScheme).toBe("dark"));
     fireEvent.click(screen.getByRole("button", { name: "Open color theme selector" }));
     const choices = screen.getByRole("group", { name: "Color theme" });
     expect(within(choices).getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");

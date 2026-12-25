@@ -116,7 +116,7 @@ Local mobile Lighthouse runs after the collection redesign, before the subsequen
 
 `.github/workflows/ci.yml` runs on pull requests, pushes to `main`, and manual dispatch. It installs the lockfile, runs lint/typecheck/unit tests/build, then Chromium smoke tests without production secrets. Browser reports are retained for seven days. Set the `DISCORD_WEBHOOK_URL` repository secret to post results to a Discord channel: every failure, and successes on `main` only. Without it the notification is skipped.
 
-Keep Vercel's Next.js preset, select Node.js 24, set the environment above, and build with `npm run build`. Standalone output also supports Docker without replacing Vercel's adapter. This work does not automatically deploy or overwrite the remote branch.
+Keep Vercel's Next.js preset, select Node.js 24, set the environment above, and leave the build command to `vercel.json`: it runs lint and unit tests before `npm run build`, so a failure in any of them stops the deployment and the live site keeps its previous version. End-to-end tests run only in GitHub Actions and do not block a deployment. Standalone output also supports Docker without replacing Vercel's adapter. This work does not automatically deploy or overwrite the remote branch.
 
 The existing cron remains `0 3 * * *`: **03:00 UTC / 11:00 Asia/Taipei**. Set `CRON_SECRET` so Vercel supplies its bearer token. Three small published-post reads generate activity. Missing config returns `503`, wrong authentication `401`, and database failure `502`. This cannot resume a paused project and does not guarantee free-plan availability.
 
