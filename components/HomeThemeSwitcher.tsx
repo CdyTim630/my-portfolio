@@ -2,10 +2,9 @@
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import localFont from "next/font/local";
 import ScrollProgress from "@/components/ScrollProgress";
-import "@/components/portfolio/portfolio.css";
-import "@/components/portfolio/projects.css";
-import "@/components/portfolio/harmony.css";
-import "@/components/portfolio/harmony-pages.css";
+import { ThemeScript, useTheme, type Theme } from "@/components/theme-preference";
+import "@/components/portfolio/site.css";
+
 // Same font files as the personal home page (components/personal/), so both
 // sites render identically and share the browser's font cache.
 const portfolioHeading = localFont({
@@ -39,7 +38,6 @@ const portfolioBody = localFont({
 });
 import type { PortfolioLocale } from "@/lib/portfolio-locale";
 
-type Theme = "light" | "color" | "dark";
 const modes: { id: Theme; en: string; zh: string }[] = [
   { id: "light", en: "Light", zh: "淺色" },
   { id: "color", en: "Color", zh: "繽紛" },
@@ -54,7 +52,7 @@ export default function HomeThemeSwitcher({
   locale?: PortfolioLocale;
 }) {
   const zh = locale === "zh-TW";
-  const [mode, setMode] = useState<Theme>("light");
+  const [mode, setMode] = useTheme("portfolio");
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -63,23 +61,7 @@ export default function HomeThemeSwitcher({
 
   useEffect(() => {
     const previousColorScheme = document.documentElement.style.colorScheme;
-    const frame = requestAnimationFrame(() => {
-      let saved: string | null = null;
-      try {
-        saved = localStorage.getItem("home-theme-mode");
-      } catch {
-        /* Storage can be disabled. */
-      }
-      const next: Theme =
-        saved === "dark" || saved === "color" || saved === "light"
-          ? saved
-          : window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-      setMode(next);
-    });
     return () => {
-      cancelAnimationFrame(frame);
       document.documentElement.style.colorScheme = previousColorScheme;
     };
   }, []);
@@ -104,20 +86,18 @@ export default function HomeThemeSwitcher({
   function changeTheme(next: Theme) {
     setMode(next);
     setOpen(false);
-    try {
-      localStorage.setItem("home-theme-mode", next);
-    } catch {
-      /* Theme works without persistence. */
-    }
     toggleRef.current?.focus();
   }
 
   return (
     <div
-      className={`home-theme portfolio-theme site-harmony ${portfolioHeading.variable} ${portfolioBody.variable}`}
+      className={`home-theme portfolio-theme wk ${portfolioHeading.variable} ${portfolioBody.variable}`}
       data-mode={mode}
+      style={{ colorScheme: mode === "dark" ? "dark" : "light" }}
+      suppressHydrationWarning
       lang={locale}
     >
+      <ThemeScript site="portfolio" />
       <div aria-hidden="true" className="portfolio-ambient" />
       <ScrollProgress />
       {children}

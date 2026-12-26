@@ -14,20 +14,25 @@ interface TypingState {
 }
 
 export default function TypingHeadline({ words, className = "" }: TypingHeadlineProps) {
-  const [state, setState] = useState<TypingState>({ index: 0, text: "", deleting: false });
+  const [state, setState] = useState<TypingState>({
+    // Starts complete, so the line is never empty before the script runs.
+    index: 0,
+    text: words[0] ?? "",
+    deleting: false,
+  });
 
   useEffect(() => {
-    if (!words.length) return;
+    if (!words.length || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const current = words[state.index % words.length];
 
     let delay = state.deleting ? 38 : 65;
     let next: TypingState = state;
 
     if (!state.deleting && state.text === current) {
-      delay = 1600;
+      delay = 2600;
       next = { ...state, deleting: true };
     } else if (state.deleting && state.text === "") {
-      delay = 280;
+      delay = 80;
       next = { index: (state.index + 1) % words.length, text: "", deleting: false };
     } else {
       next = {
@@ -44,8 +49,11 @@ export default function TypingHeadline({ words, className = "" }: TypingHeadline
 
   return (
     <span className={className}>
-      {state.text}
-      <span className="animate-blink-caret align-baseline" aria-hidden />
+      <span className="sr-only">{words.join(", ")}</span>
+      <span aria-hidden="true">
+        {state.text}
+        <span className="animate-blink-caret align-baseline" />
+      </span>
     </span>
   );
 }

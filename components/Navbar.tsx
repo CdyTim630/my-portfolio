@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useEntryPage } from "@/components/entry-page";
 import LanguageSwitcher from "@/components/portfolio/LanguageSwitcher";
 import { portfolioHref, type PortfolioLocale } from "@/lib/portfolio-locale";
-import Icon from "@/components/portfolio/Icon";
 const navigation = [
   { label: "Projects", zh: "作品", href: "/projects" },
   { label: "About", zh: "關於", href: "/portfolio#about" },
@@ -12,13 +12,9 @@ const navigation = [
   { label: "Contact", zh: "聯絡", href: "/portfolio#contact" },
   { label: "Personal website", zh: "個人網站", href: "/" },
 ];
-const fallbackResume =
-  "https://drive.google.com/file/d/1ydMe7BYLDkXabV9UNFn5D9Nby9zaH6HA/view";
 export default function Navbar({
-  resumeUrl = fallbackResume,
   locale = "en",
 }: {
-  resumeUrl?: string;
   locale?: PortfolioLocale;
 }) {
   const zh = locale === "zh-TW";
@@ -27,8 +23,12 @@ export default function Navbar({
     label: zh ? item.zh : item.label,
   }));
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const entry = useEntryPage();
+  // Project pages lead back to the front page the visitor came from.
+  const backHome = entry === "home" && !pathname.startsWith("/portfolio");
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     let frame = 0;
@@ -43,8 +43,17 @@ export default function Navbar({
       window.removeEventListener("scroll", update);
     };
   }, []);
+  useEffect(() => {
+    if (!open) return;
+    function onPointer(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    }
+    window.addEventListener("pointerdown", onPointer);
+    return () => window.removeEventListener("pointerdown", onPointer);
+  }, [open]);
   return (
     <header
+      ref={header}
       className="site-header"
       data-scrolled={scrolled}
       onKeyDown={(event) => {
@@ -55,9 +64,13 @@ export default function Navbar({
       }}
     >
       <Link
-        href={portfolioHref("/portfolio", locale)}
+        href={backHome ? "/" : portfolioHref("/portfolio", locale)}
         className="wordmark"
-        title={zh ? "作品集首頁" : "Portfolio home"}
+        title={
+          backHome
+            ? zh ? "個人網站首頁" : "Personal homepage"
+            : zh ? "作品集首頁" : "Portfolio home"
+        }
       >
         <span className="wordmark-avatar" aria-hidden="true">
           Tim
@@ -72,6 +85,7 @@ export default function Navbar({
           <Link
             key={item.label}
             href={portfolioHref(item.href, locale)}
+            className={item.href === "/" ? "nav-away" : undefined}
             aria-current={
               (item.href === "/"
                 ? pathname === "/"
@@ -81,16 +95,9 @@ export default function Navbar({
             }
           >
             {item.label}
+            {item.href === "/" && <span aria-hidden="true">↗</span>}
           </Link>
         ))}
-        <a
-          className="nav-resume"
-          href={resumeUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {zh ? "履歷" : "Resume"} <Icon name="external" />
-        </a>
       </nav>
       <LanguageSwitcher locale={locale} />
       <button
@@ -128,23 +135,18 @@ export default function Navbar({
           id="mobile-navigation"
           aria-label={zh ? "行動版導覽" : "Mobile navigation"}
         >
-          {items.map((item) => (
+          {/* Articles have a link at the foot of every page. */}
+          {items.filter((item) => item.href !== "/blog").map((item) => (
             <Link
               key={item.label}
               href={portfolioHref(item.href, locale)}
+              className={item.href === "/" ? "nav-away" : undefined}
               onClick={() => setOpen(false)}
             >
               {item.label}
+              {item.href === "/" && <span aria-hidden="true"> ↗</span>}
             </Link>
           ))}
-          <a
-            href={resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => setOpen(false)}
-          >
-            {zh ? "履歷" : "Resume"} <Icon name="external" />
-          </a>
         </nav>
       )}
     </header>

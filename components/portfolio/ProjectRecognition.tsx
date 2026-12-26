@@ -1,9 +1,13 @@
-import Link from "next/link";
-import { portfolioHref, type PortfolioLocale } from "@/lib/portfolio-locale";
-import Icon from "./Icon";
-import styles from "./ProjectRecognition.module.css";
+type Award = {
+  slug: string; project: string; rank: number; year: number;
+  competition: Text; division: Text; result: Text;
+  /** Closes the project page, below the references. */
+  photo?: { src: string; width: number; height: number; alt: Text; caption: Text };
+};
+type Text = { en: string; zh: string };
 
-const awards = [
+/** Competition results. The pages decide how to show them. */
+const awards: Award[] = [
   {
     slug: "sigmile", project: "SIGmile", rank: 1, year: 2026,
     competition: { en: "Uni-President Business Competition", zh: "統一商業競賽" },
@@ -15,65 +19,24 @@ const awards = [
     competition: { en: "YTP Hackathon", zh: "YTP 黑客松" },
     division: { en: "Youth division", zh: "青年組" },
     result: { en: "Runner-up", zh: "亞軍" },
+    photo: {
+      src: "/projects/captures/employa-award.webp", width: 1440, height: 1080,
+      alt: {
+        en: "Five people on stage in front of a 2026 YTP Hackathon screen, with the second-place trophy and large award signs",
+        zh: "五人站在 2026 YTP 黑客松的大螢幕前，拿著第二名獎座與大型獎牌看板",
+      },
+      caption: {
+        en: "The team with the second-place trophy, Youth division, YTP Hackathon 2026.",
+        zh: "團隊與第二名獎座合影，2026 YTP 黑客松青年組。",
+      },
+    },
   },
-] as const;
+];
 
-function Medal({ rank }: { rank: number }) {
-  return (
-    <div className={styles.medal} aria-hidden="true">
-      <span className={styles.ribbon} />
-      <span className={styles.disc}>
-        <span className={styles.rank}>
-          {rank}
-          <small>{rank === 1 ? "st" : "nd"}</small>
-        </span>
-      </span>
-    </div>
-  );
+export function projectAward(slug: string) {
+  return awards.find(award => award.slug === slug);
 }
 
 export function recognitionCount(publishedSlugs: string[]) {
   return awards.filter(award => publishedSlugs.includes(award.slug)).length;
-}
-
-export default function ProjectRecognition({ locale, publishedSlugs }: { locale: PortfolioLocale; publishedSlugs: string[] }) {
-  const language = locale === "zh-TW" ? "zh" : "en";
-  const visible = awards.filter(award => publishedSlugs.includes(award.slug));
-  if (!visible.length) return null;
-  return <section id="recognition" className={styles.section} aria-labelledby="recognition-title">
-    <header className={styles.header}>
-      <h2 id="recognition-title">{language === "zh" ? "獲獎紀錄" : "Recognition"}</h2>
-      <span className="section-rule" aria-hidden="true" />
-      <p>{language === "zh" ? "團隊競賽成果" : "Team achievements"}</p>
-    </header>
-    <div className={styles.grid}>
-      {visible.map(award => (
-        <Link
-          key={award.slug}
-          href={portfolioHref(`/projects/${award.slug}`, locale)}
-          className={styles.card}
-          data-rank={award.rank}
-        >
-          <span className={styles.watermark} aria-hidden="true">{String(award.rank).padStart(2, "0")}</span>
-          <Medal rank={award.rank} />
-          <div className={styles.body}>
-            <p className={styles.result}>
-              {award.result[language]}
-              <span aria-hidden="true">·</span>
-              <span className={styles.year}>{award.year}</span>
-            </p>
-            <h3>{award.competition[language]}</h3>
-            <p className={styles.division}>{award.division[language]}</p>
-            <span className={styles.project}>
-              <span>
-                <small>{language === "zh" ? "獲獎專案" : "Winning project"}</small>
-                <strong>{award.project}</strong>
-              </span>
-              <Icon />
-            </span>
-          </div>
-        </Link>
-      ))}
-    </div>
-  </section>;
 }

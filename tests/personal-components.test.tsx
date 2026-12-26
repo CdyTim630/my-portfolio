@@ -55,6 +55,8 @@ describe("personal website navigation", () => {
     const toggle = screen.getByRole("button", { name: "Open menu" });
     fireEvent.click(toggle);
     const mobile = screen.getByRole("navigation", { name: "Personal website mobile navigation" });
+    expect(within(mobile).getAllByRole("link").map((link) => link.getAttribute("href")))
+      .toEqual(within(desktop).getAllByRole("link").map((link) => link.getAttribute("href")));
     const portfolio = within(mobile).getByRole("link", { name: "Portfolio" });
     expect(portfolio).toHaveAttribute("href", "/portfolio");
     portfolio.focus();

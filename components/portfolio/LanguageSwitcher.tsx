@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { portfolioHref, type PortfolioLocale } from "@/lib/portfolio-locale";
-import "./language-switch.css";
 
 export default function LanguageSwitcher({
   locale,

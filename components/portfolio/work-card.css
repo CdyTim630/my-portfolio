@@ -1,0 +1,274 @@
+/* A project: its real screens on a panel, and just enough words. */
+.wk-card {
+  --panel: color-mix(in srgb, var(--line) 15%, var(--base, var(--paper)));
+  --chip: rgba(255, 255, 255, 0.7);
+  --link: var(--link-deep);
+  --tag: var(--link-deep);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--panel);
+}
+.wk[data-mode="dark"] .wk-card {
+  --panel: color-mix(in srgb, var(--line) 20%, #0a1122);
+  --chip: rgba(255, 255, 255, 0.1);
+  --tag: var(--ink-soft);
+}
+.wk .wk-card[data-dark] {
+  --panel: linear-gradient(135deg, var(--home-contact-from), var(--home-contact-to));
+  --link: color-mix(in srgb, var(--route-end) 75%, #fff);
+  --ink: var(--home-contact-text);
+  --ink-soft: var(--home-contact-soft);
+  --chip: rgba(255, 255, 255, 0.12);
+  --hair: rgba(255, 255, 255, 0.34);
+  --tag: color-mix(in srgb, var(--route-end) 50%, #fff);
+}
+.wk[data-mode="dark"] .wk-card[data-dark] {
+  /* The page is almost this dark already, so the lead cards are lifted off it. */
+  --panel: linear-gradient(135deg, #1a3672, #101f45);
+  box-shadow: inset 0 0 0 1px rgba(148, 178, 232, 0.2);
+}
+.wk-card-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.wk-card-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--ink-soft);
+}
+.wk-card .wk-kicker {
+  font-size: 0.875rem;
+}
+.wk .work-card-title {
+  margin-top: 8px;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  word-spacing: 0.08em;
+}
+.wk-card:is([data-shape="wide"], [data-shape="tall"], [data-shape="film"]) .work-card-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.625rem);
+  line-height: 1.05;
+}
+/* The whole card is the link; the smaller links sit above it. */
+.wk .work-card-title a::before {
+  content: "";
+  position: absolute;
+  inset: -100vh -100vw;
+  z-index: 1;
+}
+.wk .work-card-title a {
+  scroll-margin-block: 320px 200px;
+}
+.wk .work-card-title a:focus-visible {
+  outline: none;
+}
+.wk-card:has(.work-card-title a:focus-visible) {
+  outline: 3px solid var(--home-primary);
+  outline-offset: 4px;
+}
+.wk-summary {
+  margin-top: 12px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.wk-card .wk-tags {
+  margin-top: 16px;
+}
+.wk-card-links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin-top: 10px;
+}
+.wk-card-links > a:not(.wk-text-link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--hair);
+  text-underline-offset: 4px;
+}
+.wk-card-links > a:not(.wk-text-link):hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.wk-card .wk-phone:last-child,
+.wk-card[data-shape="plain"] .wk-laptop {
+  transition: translate 500ms var(--out);
+}
+.wk-card:is(:hover, :focus-within) :is(.wk-phone:last-child),
+.wk-card[data-shape="plain"]:is(:hover, :focus-within) .wk-laptop {
+  translate: 0 -10px;
+}
+.wk-card:hover .wk-text-link svg {
+  transform: translateX(4px);
+}
+
+/* Wide: words on the left, screens on the right. */
+.wk-card[data-shape="wide"] {
+  height: 540px;
+}
+.wk-card[data-shape="wide"] .wk-card-copy {
+  flex: 1;
+  justify-content: center;
+  width: 45%;
+  padding: 36px 0 36px 36px;
+}
+.wk-card[data-shape="wide"] .wk-card-stage {
+  position: absolute;
+  inset: 0 0 0 45%;
+}
+.wk-card[data-shape="wide"] .wk-plan {
+  mask-image: linear-gradient(90deg, transparent 4%, #000 48%, #000 74%, transparent 97%);
+}
+/* Tall: words on top, screens rising from below. */
+.wk-card[data-shape="tall"] {
+  flex-direction: column-reverse;
+  height: 540px;
+}
+.wk-card[data-shape="tall"] .wk-card-copy {
+  padding: 34px 34px 0;
+}
+/* Film: the picture is the card. */
+.wk-card[data-shape="film"] {
+  height: 400px;
+  justify-content: center;
+}
+.wk-card[data-shape="film"] .wk-card-stage {
+  position: absolute;
+  inset: 0 0 0 46%;
+  mask-image: linear-gradient(90deg, transparent 22%, #000 52%);
+}
+.wk-card[data-shape="film"] .wk-card-copy {
+  width: min(26rem, 46%);
+  padding-left: 38px;
+}
+/* Plain: a picture above the words. */
+.wk-card[data-shape="plain"] .wk-card-stage {
+  flex: none;
+  aspect-ratio: 16 / 9.4;
+}
+.wk-card[data-shape="plain"] .wk-card-copy {
+  flex: 1;
+  padding: 26px 28px 16px;
+  background: var(--card);
+}
+.wk-card[data-shape="plain"] {
+  --chip: var(--wash);
+}
+.wk-card[data-shape="plain"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--hair);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.wk[lang="zh-TW"] .work-card-title {
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+@media (max-width: 640px) {
+  .wk[lang="zh-TW"] .wk-card[data-shape="plain"] .work-card-title {
+    word-break: normal;
+  }
+}
+.wk-card[data-shape="plain"] .wk-tags {
+  margin-bottom: auto;
+}
+@media (max-width: 960px) {
+  /* With room below them, the devices stand on the card's edge. */
+  .wk-card [data-kind="laptop-phone"] .wk-laptop {
+    top: auto;
+    bottom: 14px;
+  }
+  .wk-card [data-kind="laptop-phone"] .wk-phone {
+    top: auto;
+    bottom: -26px;
+  }
+  .wk-card:is([data-shape="wide"], [data-shape="tall"]) {
+    height: 460px;
+  }
+  .wk-card[data-shape="tall"] .wk-card-copy {
+    flex: 1;
+    justify-content: center;
+    width: 45%;
+    padding: 30px 0 30px 34px;
+  }
+  .wk-card[data-shape="tall"] .wk-card-stage {
+    position: absolute;
+    inset: 0 0 0 42%;
+  }
+}
+@media (max-width: 640px) {
+  .wk-card,
+  .wk-card:is([data-shape="wide"], [data-shape="tall"], [data-shape="film"]) {
+    flex-direction: column-reverse;
+    height: auto;
+    border-radius: 24px;
+  }
+  .wk-card:is([data-shape="wide"], [data-shape="tall"], [data-shape="film"]) .wk-card-copy {
+    width: auto;
+    padding: 26px 22px 0;
+  }
+  .wk-card:is([data-shape="wide"], [data-shape="tall"], [data-shape="film"]) .wk-card-stage {
+    position: relative;
+    inset: auto;
+    flex: none;
+    height: 300px;
+    mask-image: none;
+  }
+  .wk-card[data-shape="film"] .wk-card-stage {
+    height: 230px;
+    margin-top: -20px;
+    mask-image: linear-gradient(transparent, #000 34%), linear-gradient(90deg, transparent 14%, #000 48%);
+    mask-composite: intersect;
+  }
+  .wk-card[data-shape="wide"] .wk-plan {
+    mask-image: linear-gradient(transparent, #000 30%);
+  }
+  .wk-card[data-shape="plain"] {
+    flex-direction: column;
+  }
+  .wk-card[data-shape="plain"] .wk-card-copy {
+    padding: 22px 22px 10px;
+  }
+  .wk-card .wk-tags {
+    display: none;
+  }
+  /* After the lead projects, a picture and a name are enough on a phone. */
+  .wk-pairs .wk-card[data-shape="plain"] {
+    border-radius: 20px;
+  }
+  .wk-pairs .wk-card[data-shape="plain"] .wk-card-stage {
+    aspect-ratio: 1.15;
+  }
+  .wk-pairs .wk-card[data-shape="plain"] .wk-card-copy {
+    padding: 14px 14px 18px;
+  }
+  .wk-pairs .wk-card[data-shape="plain"] :is(.wk-summary, .wk-card-links) {
+    display: none;
+  }
+  .wk-pairs .wk-card[data-shape="plain"] .wk-kicker {
+    font-size: 0.8125rem;
+  }
+  .wk-pairs .wk-card[data-shape="plain"] .work-card-title {
+    margin-top: 4px;
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+}

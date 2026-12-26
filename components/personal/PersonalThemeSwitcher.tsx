@@ -2,6 +2,7 @@
 
 import localFont from "next/font/local";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { ThemeScript, useTheme, type Theme } from "@/components/theme-preference";
 import "./personal.css";
 
 const archivo = localFont({
@@ -39,32 +40,18 @@ const modes = [
   { id: "color", label: "Color" },
   { id: "dark", label: "Dark" },
 ] as const;
-type PersonalTheme = (typeof modes)[number]["id"];
 
 export default function PersonalThemeSwitcher({
   children,
 }: {
   children: ReactNode;
 }) {
-  const [mode, setMode] = useState<PersonalTheme>("light");
+  const [mode, setMode] = useTheme("personal");
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      try {
-        const saved = localStorage.getItem("personal-theme-mode");
-        if (saved === "light" || saved === "dark" || saved === "color")
-          setMode(saved);
-      } catch {
-        /* Disabled storage must not prevent theme changes. */
-      }
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -78,14 +65,9 @@ export default function PersonalThemeSwitcher({
     return () => window.removeEventListener("pointerdown", onPointerDown);
   }, [open]);
 
-  function chooseTheme(next: PersonalTheme) {
+  function chooseTheme(next: Theme) {
     setMode(next);
     setOpen(false);
-    try {
-      localStorage.setItem("personal-theme-mode", next);
-    } catch {
-      /* In-memory selection remains available. */
-    }
     toggleRef.current?.focus();
   }
 
@@ -94,7 +76,9 @@ export default function PersonalThemeSwitcher({
       className={`personal-site ${archivo.variable} ${spaceGrotesk.variable}`}
       data-mode={mode}
       style={{ colorScheme: mode === "dark" ? "dark" : "light" }}
+      suppressHydrationWarning
     >
+      <ThemeScript site="personal" />
       <div aria-hidden="true" className="personal-ambient" />
       <div className="personal-content">{children}</div>
       <div

@@ -314,6 +314,27 @@ test("portfolio landing page presents engineering work and working project navig
   expect(errors).toEqual([]);
 });
 
+test("a project page leads back to the front page the visitor came from", async ({
+  page,
+}) => {
+  const wordmark = page.locator(".site-header .wordmark");
+  await page.goto("/projects/employa");
+  await expect(wordmark).toHaveAttribute("href", "/portfolio?lang=en");
+
+  await page.goto("/");
+  await page.locator('#work a[href="/projects/employa"]').click();
+  await expect(page).toHaveURL(/\/projects\/employa/);
+  await page.reload();
+  await wordmark.click();
+  await expect(page).toHaveURL(/:\d+\/$/);
+
+  await page.goto("/portfolio");
+  await page.locator('main a[href^="/projects/employa"]').first().click();
+  await expect(page).toHaveURL(/\/projects\/employa/);
+  await wordmark.click();
+  await expect(page).toHaveURL(/\/portfolio\?lang=en$/);
+});
+
 test("personal website and portfolio preserve separate styles and theme preferences", async ({
   page,
 }, testInfo) => {

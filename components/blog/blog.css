@@ -1,0 +1,1508 @@
+/* The blog: the home page's palette and route, slowed down for reading. */
+.rh.bl {
+  /* Text in the accent colour also has to hold on the tinted light behind the page. */
+  --link: color-mix(in srgb, var(--home-primary) 78%, var(--home-text-strong));
+  --muted: color-mix(in srgb, var(--ink) 78%, var(--paper));
+  --at-line: 6px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.bl :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+/* Chinese characters are already set solid. */
+.rh.bl :is(h1, h2, h3, h4):lang(zh) {
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+.bl :is(input, textarea, button) {
+  font: inherit;
+}
+.bl :is(p, li, h1, h2, h3, blockquote, a) {
+  overflow-wrap: anywhere;
+  text-autospace: normal;
+}
+.bl time {
+  text-autospace: no-autospace;
+}
+.bl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.bl-chip {
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: var(--wash);
+  color: var(--link-deep);
+}
+.bl-foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  /* The fixed theme button sits in this corner. */
+  padding: 26px calc(var(--gutter) + 52px) 30px calc(var(--gutter) + 4px);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.bl-foot a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* ---------- Index ---------- */
+.bl-top {
+  padding-block: clamp(48px, 6vw, 80px) 0;
+}
+.rh.bl .bl-top h1 {
+  font-size: clamp(2.5rem, 4.4vw, 3.5rem);
+  line-height: 1.08;
+}
+.rh.bl .bl-missing h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.bl-top h1 .animate-gradient-text {
+  padding-bottom: 0.08em;
+}
+.bl-top > p {
+  text-wrap: balance;
+  max-width: 34em;
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.bl-status > :is(h1, h2) {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+}
+.bl-status {
+  padding-block: 40px 96px;
+}
+.bl-status > p {
+  max-width: 34em;
+  margin-top: 12px;
+  line-height: 1.75;
+}
+.bl :is(.bl-status, .bl-missing) .rh-button {
+  margin-top: 24px;
+}
+.rh .bl-code {
+  margin: 0 0 6px;
+  color: var(--link);
+  font-weight: 700;
+}
+.bl-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 32px;
+}
+.bl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bl-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--wash);
+  color: var(--link-deep);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 200ms,
+    color 200ms;
+}
+.bl-filters button:hover {
+  background: color-mix(in srgb, var(--home-primary) 18%, transparent);
+}
+.bl-filters button[aria-pressed="true"] {
+  background: var(--home-primary);
+  color: var(--personal-on-primary);
+}
+.bl-filters span {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.bl-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 260px);
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--home-divider);
+  color: var(--muted);
+  transition: box-shadow 200ms;
+}
+.bl-search:focus-within {
+  box-shadow: inset 0 0 0 2px var(--route);
+}
+.bl-search svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.bl-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: none;
+  color: var(--ink);
+  outline: none;
+}
+.bl-search > span:last-child:not(.sr-only) {
+  flex: none;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.rh.bl .bl-search input:focus-visible {
+  outline: none;
+}
+.bl :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.bl-route {
+  position: relative;
+  min-height: 300px;
+  padding-block: 72px clamp(56px, 7vw, 96px);
+}
+/* The route comes in from the right edge of the window and turns down to the first article. */
+.bl-enter {
+  top: 26px;
+  right: calc(min(-22px, 560px - 50vw) - 12px);
+}
+/* Without scripts nothing travels, and the navigation keeps its ground. */
+.bl:not([data-motion]) .bl-traveller {
+  display: none;
+}
+@media (scripting: none) {
+  .personal-site .rh.bl .personal-nav {
+    background: var(--paper);
+  }
+}
+/* Until the route is drawn, a plain line joins the stops. */
+.bl:not([data-motion]) .bl-rows::before {
+  content: "";
+  position: absolute;
+  top: 46px;
+  bottom: 120px;
+  left: calc(var(--lane) * -1 + 6px);
+  width: 4px;
+  background: var(--track);
+}
+.bl-rows,
+.bl-rows > li,
+.bl-none,
+.bl-last {
+  position: relative;
+}
+.bl-rows > li[hidden] {
+  display: none;
+}
+:is(.bl-none, .bl-last) > .rh-stop {
+  top: 12px;
+  left: calc(var(--lane) * -1 + 8px);
+}
+.bl-rows > li > .rh-stop {
+  top: 37px;
+  left: calc(var(--lane) * -1 + 8px);
+}
+.bl-rows a {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 168px 18px;
+  align-items: start;
+  gap: 8px clamp(20px, 3vw, 40px);
+  padding-block: 30px;
+  border-bottom: 1px solid var(--hair);
+  transition:
+    padding 500ms var(--out),
+    border-color 200ms;
+}
+.bl-rows a > :is(.rh-thumb, svg) {
+  align-self: center;
+}
+.bl-rows time {
+  color: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 32px;
+  transition: color 500ms;
+}
+/* The article the route has just reached lights up. */
+li:has(> .rh-stop[data-reached]) time {
+  color: var(--link);
+}
+.rh.bl .bl-rows h2 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+  transition: color 200ms;
+}
+.bl-summary {
+  display: -webkit-box;
+  max-width: 38em;
+  margin-top: 6px;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.bl-rows .bl-meta {
+  margin-top: 12px;
+}
+.bl-rows :is(.rh-thumb, .rh-art) {
+  position: relative;
+  width: 168px;
+  height: 112px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--wash);
+}
+.rh-thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 700ms var(--out);
+}
+.bl-rows a > svg:last-child {
+  color: var(--route);
+  transition: translate 400ms var(--out);
+}
+.bl .bl-rows a:focus-visible {
+  outline-offset: 8px;
+}
+.bl-rows mark {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--home-primary) 22%, transparent);
+  color: inherit;
+}
+@media (hover: hover) {
+  .bl-rows a:hover {
+    padding-left: 12px;
+    border-color: var(--route);
+  }
+  .bl-rows a:hover h2 {
+    color: var(--link);
+  }
+  .bl-rows a:hover > svg:last-child {
+    translate: 4px 0;
+  }
+  .bl-rows a:hover img {
+    scale: 1.04;
+  }
+}
+.bl-none {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  margin-top: 24px;
+  padding-block: 8px 48px;
+  color: var(--ink-soft);
+}
+
+.bl-last {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  padding-block: 24px 8px;
+  color: var(--ink-soft);
+  line-height: 28px;
+}
+.bl-last > .rh-stop {
+  top: 37px;
+}
+
+/* ---------- Article ---------- */
+.bl-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 43rem) minmax(170px, 1fr);
+  grid-template-rows: auto auto auto auto 1fr auto;
+  column-gap: 40px;
+  padding-inline: var(--gutter);
+}
+/* Its header, entry line and text are placed on the page grid themselves. */
+.bl-layout > article {
+  display: contents;
+}
+.bl-back,
+.bl-head,
+.bl-body,
+.bl-after {
+  grid-column: 2;
+  min-width: 0;
+}
+.bl .bl-back {
+  grid-row: 1;
+  justify-self: start;
+  margin: clamp(28px, 4vw, 52px) 0 0 -2px;
+}
+.bl-head {
+  grid-row: 2;
+  padding-block: 0 36px;
+}
+.bl .bl-back svg,
+.bl .bl-back:hover svg {
+  transform: scaleX(-1);
+}
+.bl .bl-back:hover svg {
+  transform: translateX(-4px) scaleX(-1);
+}
+.rh .bl-head h1 {
+  margin-top: 14px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+}
+.bl-lead {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+.bl-head .bl-meta {
+  margin-top: 18px;
+}
+.bl-entry {
+  grid-area: 3 / 1 / auto / -1;
+  height: 44px;
+  margin: 0 calc(50% - 50vw) 0 var(--at-line);
+  border: solid var(--route);
+  border-width: 4px 0 0 4px;
+  border-top-left-radius: 28px;
+}
+.bl-lane {
+  grid-area: 4 / 1 / span 2 / auto;
+  position: relative;
+  overflow-y: clip;
+}
+.bl-lane::before,
+.bl-map::before,
+.bl-line {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at-line);
+  width: 4px;
+  background: var(--track);
+}
+.bl-map {
+  position: sticky;
+  top: 104px;
+  padding-bottom: 44px;
+}
+/* The stretch already travelled, from the top of the article down to the list. */
+.bl-map::before {
+  top: auto;
+  bottom: 100%;
+  height: 100vh;
+  background: var(--route);
+}
+.bl-line {
+  background: var(--route);
+  transform: scaleY(0);
+  transform-origin: 0 0;
+}
+.bl-traveller {
+  position: absolute;
+  z-index: 2;
+  top: -6px;
+  left: calc(var(--at-line) - 4px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--route);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--route) 20%, transparent);
+  transition: scale 300ms;
+}
+/* From here the line itself goes on to the next article. */
+.bl-layout[data-arrived] .bl-traveller {
+  scale: 0;
+}
+.bl-map ol {
+  position: relative;
+  z-index: 1;
+}
+.bl-map li {
+  position: relative;
+}
+.bl-map a {
+  position: relative;
+  display: block;
+  padding: 4px 0 clamp(4px, calc((100svh - 300px) / var(--stops) - 24px), 18px) 36px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 20px;
+  transition: color 300ms;
+}
+.bl-map a > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.bl .bl-map a:focus-visible {
+  outline: none;
+}
+.bl-map a:focus-visible > span {
+  outline: 2px solid var(--route);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.bl-map a::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  /* Opaque, so the line never shows through a stop that is still ahead. */
+  border: 4px solid color-mix(in srgb, var(--ink) 20%, var(--paper));
+  border-radius: 50%;
+  background: var(--paper);
+  transition:
+    border-color 300ms,
+    scale 400ms var(--out);
+}
+.bl-map li[data-state] a::before {
+  border-color: var(--route);
+}
+.bl-map a:hover,
+.bl-map li[data-state="passed"] a {
+  color: var(--ink);
+}
+.bl-map a:hover::before {
+  scale: 1.2;
+}
+.bl-map li[data-state="current"] a {
+  color: var(--link);
+  font-weight: 700;
+}
+.bl-bar,
+.bl-pill {
+  display: none;
+}
+
+.bl-body {
+  grid-row: 4;
+  padding-top: 8px;
+}
+.bl-body section {
+  scroll-margin-top: 48px;
+}
+.bl-body > section + section {
+  margin-top: 3.25rem;
+}
+.bl-body section > * + * {
+  margin-top: 1.75rem;
+}
+.bl-prose {
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.95;
+  line-break: strict;
+}
+/* A heading stays close to whatever it introduces, a photo included. */
+.bl .bl-prose:has(> :is(h1, h2, h3, h4):last-child) + * {
+  margin-top: 1rem;
+}
+.bl-prose > * + * {
+  margin-top: 1.4em;
+}
+.bl-prose > p {
+  text-wrap: pretty;
+}
+.rh .bl-prose :is(h1, h2) {
+  color: var(--ink);
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+/* The black Latin cut outweighs the Chinese beside it; bold sits level. */
+.rh .bl-prose :is(h1, h2):lang(zh) {
+  font-weight: 700;
+}
+.rh .bl-prose :is(h3, h4, h5, h6) {
+  margin-top: 2em;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.bl-prose > :is(h1, h2, h3, h4) + * {
+  margin-top: 0.85em;
+}
+.bl-prose strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.bl-prose del {
+  color: var(--muted);
+}
+.bl-prose a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color 200ms;
+}
+.bl-prose a:hover {
+  text-decoration-color: currentColor;
+}
+.bl-prose :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.bl-prose ul {
+  list-style: disc;
+}
+.bl-prose ol {
+  list-style: decimal;
+}
+.bl-prose li + li,
+.bl-prose li > :is(ul, ol) {
+  margin-top: 0.5em;
+}
+.bl-prose li::marker {
+  color: var(--link);
+  font-weight: 700;
+}
+.bl-prose li:has(> input[type="checkbox"]) {
+  margin-left: -1.4em;
+  list-style: none;
+}
+.bl-prose input[type="checkbox"] {
+  margin-right: 0.5em;
+  accent-color: var(--route);
+}
+.bl-prose blockquote {
+  padding: 20px 26px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--wash) 55%, transparent);
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+/* Quotes that follow each other read as one. */
+.bl-prose blockquote:has(+ blockquote) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.bl-prose blockquote + blockquote {
+  margin-top: 0;
+  padding-top: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+.bl-prose blockquote > * + * {
+  margin-top: 0.9em;
+}
+.bl-prose code {
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: var(--wash);
+  color: var(--link-deep);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875em;
+}
+.bl-prose pre {
+  overflow-x: auto;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: #0f1a33;
+  color: #e3ebfa;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.personal-site[data-mode="dark"] .bl-prose pre {
+  box-shadow: inset 0 0 0 1px rgba(148, 178, 232, 0.2);
+}
+.bl-prose pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  overflow-wrap: normal;
+}
+.bl-prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.bl-prose :is(th, td) {
+  padding: 10px 18px 10px 0;
+  border-bottom: 1px solid var(--hair);
+  text-align: left;
+  vertical-align: top;
+}
+.bl-prose th {
+  border-color: var(--route);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.bl-prose hr {
+  width: 72px;
+  height: 4px;
+  margin-block: 2.5em;
+  border: 0;
+  border-radius: 2px;
+  background: var(--track);
+}
+.bl-prose img {
+  display: block;
+  max-width: 100%;
+  max-height: 70svh;
+  margin-block: 0.6em;
+  border-radius: 16px;
+}
+
+/* ---------- Photos ---------- */
+.bl-photos {
+  --gap: 10px;
+  --tallest: min(620px, 72svh);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+.bl-photos a {
+  --share: var(--wide);
+  --gaps: var(--wide-gaps);
+  width: calc((100% - var(--gaps) * var(--gap)) * var(--share) - 0.5px);
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--wash);
+  cursor: zoom-in;
+}
+.bl-photos a {
+  position: relative;
+}
+/* An edge for white screenshots on a white page. */
+.bl-photos a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+@media (min-width: 700px) {
+  .bl-photos[data-loose] {
+    --tallest: min(500px, 64svh);
+  }
+  /* An upright photo stands beside its line, which starts level with the photo
+     when it comes first, and sits at its foot like a caption when it follows. */
+  .bl-beside {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: 28px;
+  }
+  .bl-beside > .bl-photos {
+    grid-area: 1 / 1;
+    width: calc(var(--upright) * var(--tallest));
+  }
+  .bl-beside > .bl-prose {
+    grid-area: 1 / 2;
+    padding-block: 6px;
+  }
+  .bl-beside > .bl-prose:first-child {
+    align-self: start;
+  }
+  /* Two short lines with a photo each share a row, the photos side by side. */
+  .bl-pair {
+    display: grid;
+    grid-template: auto auto / repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 18px;
+  }
+  .bl-pair > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .bl-pair .bl-prose {
+    align-self: end;
+  }
+  .bl-pair .bl-photos[data-loose] a:only-child {
+    max-width: none;
+  }
+  :is(.bl-beside, .bl-pair) + :is(.bl-beside, .bl-pair) {
+    margin-top: 2.5rem;
+  }
+}
+@media (max-width: 699px) {
+  :is(.bl-beside, .bl-pair, .bl-pair > div) > * + * {
+    margin-top: 1.75rem;
+  }
+}
+/* A wide photo on its own runs past the text, to the edge of the page column. */
+@media (min-width: 1200px) {
+  .bl[data-motion] .bl-photos[data-wide] {
+    width: min(904px, 100% + 216px);
+  }
+}
+/* A narrow photo on its own stops at a height that fits the window; every other
+   row ends where the text does. */
+.bl-photos[data-loose] a:only-child {
+  max-width: calc(var(--ratio) * var(--tallest));
+}
+/* The shared focus style has its own corners; these keep theirs. */
+.rh.bl .bl-photos a:focus-visible,
+.rh.bl .bl-pill:focus-visible {
+  border-radius: 14px;
+}
+.rh.bl :is(button:not(.bl-pill), .rh-button):focus-visible {
+  border-radius: 12px;
+}
+/* Until its shape is known, a photo simply keeps its own. */
+.bl:not([data-motion]) .bl-photos a[data-guess] {
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: auto;
+}
+.bl:not([data-motion]) .bl-photos a[data-guess] img {
+  width: auto;
+  height: auto;
+  max-height: var(--tallest);
+}
+.bl-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 700ms var(--out);
+}
+@media (hover: hover) {
+  .bl-photos a:hover img {
+    scale: 1.025;
+  }
+}
+html:has(.bl-viewer[open]) {
+  overflow: hidden;
+}
+.bl-viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: transparent;
+  color: #fff;
+}
+.bl-viewer[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
+  gap: 14px;
+  padding: 76px 20px 20px;
+}
+.bl-viewer::backdrop {
+  background: #050914;
+}
+.bl-viewer > img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.bl-viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bl-viewer-bar p {
+  min-width: 5em;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.bl-viewer button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: background 200ms;
+}
+.bl-viewer button:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+.bl .bl-viewer:focus {
+  outline: none;
+}
+.bl .bl-viewer :focus-visible {
+  outline-color: #fff;
+}
+.bl-viewer svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bl-viewer-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+/* ---------- After the article ---------- */
+.bl-after {
+  grid-row: 5;
+  padding-block: 56px 72px;
+}
+.bl-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 14px;
+  border-block: 1px solid var(--hair);
+}
+.bl-share p {
+  color: var(--ink-soft);
+}
+.bl-share div {
+  display: flex;
+  margin-right: -11px;
+}
+.bl-share button {
+  --brand: var(--home-primary);
+  --on-brand: var(--personal-on-primary);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 200ms;
+}
+.bl-share [data-brand] {
+  --on-brand: #fff;
+}
+.bl-share [data-brand="linkedin"] {
+  --brand: #0a66c2;
+}
+.bl-share [data-brand="instagram"] {
+  --brand: radial-gradient(circle at 28% 108%, #fdd87a 4%, #f9793a 28%, #dd2a7b 56%, #8134af 80%, #515bd4);
+}
+/* Each button fills with its own brand colour, like the links on the home page. */
+.bl-share button::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 12px;
+  background: var(--brand);
+  opacity: 0;
+  scale: 0.7;
+  transition:
+    opacity 200ms,
+    scale 400ms var(--out);
+}
+.bl-share button:is(:hover, :focus-visible) {
+  color: var(--on-brand);
+}
+.bl-share button:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  scale: 1;
+}
+.bl-share svg {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+.bl-comments {
+  scroll-margin-top: 48px;
+  margin-top: 52px;
+}
+.bl-comments > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+}
+.rh .bl-comments h2 {
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+}
+.bl-comments h2 small {
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.bl-comments .rh-button {
+  cursor: pointer;
+}
+.bl-comments .rh-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.bl-notice:not(:empty) {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--wash);
+  color: var(--ink);
+}
+.bl-quiet {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+.bl-comments form {
+  display: grid;
+  margin-top: 20px;
+}
+.bl-comments label {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.bl-comments :is(input, textarea) {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--home-divider);
+  color: var(--ink);
+  line-height: 1.7;
+  resize: vertical;
+}
+.rh.bl .bl-comments :is(input, textarea):focus-visible {
+  outline: none;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px var(--route);
+}
+.bl-comments form > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bl-comments small {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.bl-comments ul {
+  margin-top: 12px;
+}
+.bl-comments li {
+  display: flex;
+  gap: 16px;
+  padding-block: 20px;
+}
+.bl-comments li + li {
+  border-top: 1px solid var(--hair);
+}
+.bl-comments li > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--link-deep);
+  font-weight: 700;
+}
+.bl-comments li time {
+  margin-left: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.bl-comments li strong {
+  color: var(--ink);
+}
+.bl-comments li p + p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* The route leaves the list of stops and turns in to the next article. */
+.bl-exit {
+  grid-area: 6 / 1 / auto / -1;
+  position: relative;
+  height: 88px;
+}
+.bl-exit > i {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+.bl-exit::before,
+.bl-exit > i::before,
+.bl-exit::after,
+.bl-exit > i::after {
+  content: "";
+  position: absolute;
+  border: 0 solid var(--exit, var(--track));
+}
+.bl-exit > i {
+  --exit: var(--route);
+}
+/* The line leaves in this topic's colour and arrives in the next one's. */
+.bl-layout {
+  --leave: var(--route);
+}
+.bl-exit > i::before {
+  border-color: var(--leave);
+}
+.bl-exit::before,
+.bl-exit > i::before {
+  top: 0;
+  left: var(--at-line);
+  width: calc(50% - 40px - var(--at-line));
+  height: 42px;
+  border-width: 0 0 4px 4px;
+  border-bottom-left-radius: 28px;
+}
+/* Overlaps the line it continues, so no gap shows on a fractional pixel. */
+.bl-exit > i::before {
+  top: -2px;
+  height: 44px;
+}
+.bl-exit::after,
+.bl-exit > i::after {
+  top: 38px;
+  left: calc(50% - 40px);
+  width: 42px;
+  height: 50px;
+  border-width: 4px 4px 0 0;
+  border-top-right-radius: 28px;
+}
+.bl-layout:not(:has(+ .bl-next)) > .bl-exit {
+  visibility: hidden;
+}
+.bl-next {
+  padding-inline: var(--gutter);
+}
+.bl-next .rh-panel {
+  position: relative;
+  padding-block: 52px 48px;
+}
+/* The night stays blue; only the light the line brings with it has the topic's colour. */
+.bl .bl-next[data-topic]:not([data-topic="blue"]) .rh-panel {
+  --lit: color-mix(in srgb, var(--route) 62%, transparent);
+  --corner-a: color-mix(in srgb, var(--route) 42%, transparent);
+  --arrive: color-mix(in srgb, var(--route) 14%, #fff);
+}
+.personal-site[data-mode="dark"] .bl .bl-next[data-topic]:not([data-topic="blue"]) .rh-panel {
+  --lit: color-mix(in srgb, var(--route) 42%, transparent);
+  --corner-a: color-mix(in srgb, var(--route) 22%, transparent);
+}
+.rh .bl-next h2 {
+  margin-top: 8px;
+  font-size: clamp(1.625rem, 3.2vw, 2.375rem);
+}
+.bl-next p {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+}
+.bl-next p > span {
+  display: inline-block;
+  margin-inline: 8px;
+}
+.bl-next p:first-child {
+  margin-top: 0;
+  /* It stands on the brightest part of the panel. */
+  color: color-mix(in srgb, var(--arrive) 45%, #fff);
+  font-weight: 700;
+}
+.bl-next h2 a {
+  background: linear-gradient(var(--arrive), var(--arrive)) 0 100% / 0 2px no-repeat;
+  transition: background-size 500ms var(--out);
+}
+.bl-next .rh-panel:hover h2 a {
+  background-size: 100% 2px;
+}
+/* The whole panel is the link, so the whole panel shows the focus. */
+.bl-next h2 a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+}
+.bl .bl-next h2 a:focus-visible {
+  outline: none;
+}
+.bl-next .rh-panel:has(a:focus-visible) {
+  outline: 3px solid var(--route);
+  outline-offset: 4px;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .bl-head > *,
+  .bl-index .bl-top > *,
+  .bl-controls {
+    animation: rh-settle 800ms var(--out) both;
+  }
+  .bl-head > :nth-child(n + 2),
+  .bl-index .bl-top > :nth-child(n + 2) {
+    animation-delay: 70ms;
+  }
+  .bl-controls {
+    animation-delay: 130ms;
+  }
+  .bl-entry {
+    animation: bl-draw 1.1s 200ms cubic-bezier(0.65, 0, 0.2, 1) both;
+  }
+  .bl-viewer[open],
+  .bl-viewer[open]::backdrop {
+    animation: bl-appear 200ms;
+  }
+  .bl-route[data-filtered] .bl-rows a {
+    animation: bl-appear 400ms both;
+  }
+  /* A stop is never seen beside an empty row, so rows only rise. */
+  .rh.bl[data-motion] :is(.bl-rows, .bl-body) [data-reveal]:not([data-in]) {
+    opacity: 1;
+    transform: translateY(20px);
+  }
+  .bl[data-motion] .bl-exit > i {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 900ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  .bl[data-motion] .bl-layout[data-arrived] > .bl-exit > i {
+    clip-path: inset(-2px 0 0);
+  }
+  .rh.bl[data-motion] .bl-layout[data-arrived] + .bl-next .rh-panel {
+    --spread: 1;
+    transition-delay: 600ms;
+  }
+}
+@keyframes bl-draw {
+  from {
+    clip-path: inset(-12px 0 -12px 100%);
+  }
+  to {
+    clip-path: inset(-12px);
+  }
+}
+@keyframes bl-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Responsive ---------- */
+/* No room beside the text: the route becomes a thin line under the navigation. */
+@media (max-width: 1099px) {
+  .bl-layout {
+    grid-template-columns: minmax(0, 43rem);
+    grid-template-rows: none;
+    justify-content: center;
+  }
+  .bl .bl-back,
+  .bl-head,
+  .bl-body,
+  .bl-after {
+    grid-area: auto / 1;
+  }
+  .bl-lane {
+    position: static;
+    display: contents;
+  }
+  .bl-lane::before,
+  .bl-map::before {
+    display: none;
+  }
+  .bl-entry {
+    grid-area: auto / 1;
+    position: relative;
+    height: 40px;
+    margin: 0 calc(50% - 50vw) 0 8px;
+    border-left: 0;
+    border-radius: 0;
+  }
+  .bl-entry::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: -8px;
+    width: 18px;
+    height: 18px;
+    border: 4px solid var(--route);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  /* The way out mirrors the way in: from a stop at the edge to the next article. */
+  .bl-exit {
+    grid-area: auto / 1;
+    height: 58px;
+    margin-left: 0;
+  }
+  .bl-exit::before,
+  .bl-exit > i::before {
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    border-width: 4px;
+    border-radius: 50%;
+  }
+  .bl-exit::after,
+  .bl-exit > i::after {
+    top: 7px;
+    left: 18px;
+    width: calc(50% - 16px);
+    height: 51px;
+    border-top-right-radius: 20px;
+  }
+  .bl-bar {
+    position: fixed;
+    z-index: 51;
+    top: 66px;
+    right: 0;
+    left: 0;
+    display: block;
+    height: 4px;
+    background: color-mix(in srgb, var(--ink) 12%, var(--paper));
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+  .bl[data-reading] .bl-bar {
+    opacity: 1;
+  }
+  .bl:has(.personal-mobile-nav) .bl-bar {
+    display: none;
+  }
+  .bl-bar > i {
+    position: absolute;
+    inset: 0;
+    background: var(--route);
+    transform: scaleX(0);
+    transform-origin: 0 0;
+  }
+  .bl-bar > span {
+    position: absolute;
+    top: -3px;
+    left: calc(17px + (100% - 44px) * var(--at));
+    width: 10px;
+    height: 10px;
+    border: 3px solid color-mix(in srgb, var(--ink) 22%, var(--paper));
+    border-radius: 50%;
+    background: var(--paper);
+    transition: border-color 300ms;
+  }
+  .bl-bar > span[data-passed] {
+    border-color: var(--route);
+  }
+  .bl-pill,
+  .bl-map {
+    position: fixed;
+    z-index: 40;
+    left: 20px;
+    background: var(--card);
+    box-shadow:
+      inset 0 0 0 1px var(--hair),
+      0 14px 34px -16px rgba(10, 16, 28, 0.5);
+  }
+  .bl-pill {
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: min(20rem, calc(100vw - 104px));
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 14px;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      translate 300ms var(--out),
+      visibility 300ms;
+  }
+  .bl-pill > span:not(.sr-only) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* The stop being read, as it looks on the route. */
+  .bl-pill::before {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 4px solid var(--route);
+    border-radius: 50%;
+  }
+  .bl-pill svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--link);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: rotate 300ms var(--out);
+  }
+  .bl-pill[aria-expanded="true"] svg {
+    rotate: 180deg;
+  }
+  /* It keeps out of the way while reading on, and comes back on the way up. */
+  .bl:not([data-reading]) .bl-pill:not([aria-expanded="true"]),
+  .bl[data-leaving] .bl-pill:not([aria-expanded="true"], :focus-visible),
+  .bl[data-down] .bl-pill:not([aria-expanded="true"], :focus-visible) {
+    visibility: hidden;
+    translate: 0 96px;
+  }
+  .bl-map {
+    top: auto;
+    bottom: 76px;
+    width: min(20rem, calc(100vw - 40px));
+    max-height: calc(100svh - 180px);
+    overflow-y: auto;
+    padding: 0;
+    border-radius: 18px;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 200ms,
+      translate 300ms var(--out),
+      visibility 200ms;
+  }
+  .bl-map[data-open] {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+  }
+  .bl-map > ol {
+    padding: 14px 18px 8px 20px;
+  }
+  .bl-map > i {
+    margin-left: 20px;
+  }
+  .bl-map li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: var(--at-line);
+    width: 4px;
+    height: 100%;
+    background: var(--track);
+  }
+  .bl-map a {
+    padding: 4px 0 20px 34px;
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 860px) {
+  .bl-rows a {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    align-items: start;
+    padding-block: 24px;
+  }
+  .bl-rows time {
+    grid-column: 1 / -1;
+    line-height: 24px;
+  }
+  .bl-rows > li > .rh-stop {
+    top: 27px;
+  }
+  .bl-rows a > div {
+    grid-area: 2 / 1;
+  }
+  .bl-rows a > :is(.rh-thumb, svg) {
+    align-self: start;
+    grid-area: 2 / 2;
+    margin-top: 7px;
+  }
+  .bl-rows a > svg:last-child {
+    display: none;
+  }
+  .bl-rows :is(.rh-thumb, .rh-art) {
+    width: 96px;
+    height: 96px;
+  }
+}
+@media (max-width: 480px) {
+  /* The link drops below its line, and the stop stays with the line. */
+  .bl-last > .rh-stop {
+    top: 29px;
+  }
+}
+@media (max-width: 640px) {
+  .bl-route {
+    padding-top: 56px;
+  }
+  .bl-foot {
+    align-items: center;
+    row-gap: 0;
+  }
+  .bl-foot a {
+    padding-block: 12px;
+  }
+  .bl-controls {
+    margin-top: 26px;
+  }
+  .bl-search {
+    width: 100%;
+  }
+  .bl-share div {
+    margin-left: -12px;
+  }
+  .bl-prose {
+    font-size: 1.0625rem;
+    line-height: 1.9;
+  }
+  .bl-prose blockquote {
+    padding: 18px 20px;
+    font-size: 1rem;
+  }
+  .bl-photos {
+    --gap: 8px;
+    --tallest: min(620px, 74svh);
+  }
+  .bl-photos a {
+    --share: var(--narrow);
+    --gaps: var(--narrow-gaps);
+  }
+  .bl-next .rh-panel {
+    padding-block: 44px 40px;
+  }
+}

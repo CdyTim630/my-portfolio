@@ -1,0 +1,1115 @@
+/* The portfolio page: a map of the work, then the work itself. */
+@import "./work-card.css";
+
+.pf-section {
+  padding-top: clamp(84px, 9vw, 128px);
+  scroll-margin-top: 24px;
+}
+
+/* ---------- Hero ---------- */
+.pf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 24.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 clamp(24px, 3vw, 48px);
+  padding-top: 20px;
+}
+.pf-intro {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 90px;
+}
+.wk h1 {
+  font-size: clamp(2.5rem, 4.2vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.wk[lang="zh-TW"] h1 {
+  font-size: clamp(2.375rem, 4.2vw, 3.375rem);
+  line-height: 1.2;
+}
+.pf-intro h1 {
+  margin-top: 14px;
+}
+.pf-intro h1 span {
+  display: block;
+  color: var(--link);
+}
+.pf-lead {
+  max-width: 24em;
+  margin-top: 20px;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.pf-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin-top: 20px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.pf-stats a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 44px;
+  line-height: 44px;
+}
+.pf-stats a:hover {
+  color: var(--link);
+}
+.pf-stats strong {
+  color: var(--ink);
+  font-family: var(--font-portfolio-heading), var(--system);
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+/* ---------- Map: three thin lines, two winners, two games ---------- */
+.wk-map {
+  position: relative;
+  aspect-ratio: 720 / 600;
+}
+.wk-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.wk-map-small {
+  display: none;
+}
+.wk-map > svg path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 250ms;
+}
+.wk-map li {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  aspect-ratio: var(--ratio);
+  translate: -50% -50%;
+}
+.wk-map li > a {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.wk-map .wk-thumb {
+  border: 4px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 26px 40px -28px rgba(10, 20, 50, 0.6);
+  transition: scale 500ms var(--out);
+}
+.wk-map li:not([data-award]) .wk-thumb {
+  border-radius: 18px;
+}
+.wk-map a:hover .wk-thumb {
+  scale: 1.035;
+}
+/* Names stand beside the winners and below the others, never on the picture. */
+.wk-map-name {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 2px;
+  width: max-content;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.wk-map-name strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.wk-map a:hover strong {
+  color: var(--link);
+}
+[data-award] .wk-map-name {
+  top: 50%;
+  left: calc(100% + 20px);
+  display: grid;
+  width: 11.25rem;
+  translate: 0 -50%;
+}
+[data-award] .wk-map-name strong {
+  font-family: var(--font-portfolio-heading), var(--system);
+  font-size: 1.5625rem;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.wk-map-name em {
+  color: var(--link);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-style: normal;
+  font-weight: 700;
+}
+.wk-map-name span {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pf-intro > * {
+    animation: wk-settle 900ms var(--out) both;
+  }
+  .pf-intro > :nth-child(2) { animation-delay: 60ms; }
+  .pf-intro > :nth-child(3) { animation-delay: 120ms; }
+  .pf-intro > :nth-child(n + 4) { animation-delay: 180ms; }
+  /* From the edge of the window to the pictures, the champion's line first. */
+  .wk-map > svg path {
+    stroke-dasharray: 1 1;
+    animation: wk-draw 1.3s calc(var(--n, 0) * 140ms) cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+  .wk-map > svg path:nth-child(2) { --n: 1; }
+  .wk-map > svg path:nth-child(3) { --n: 2; }
+  .wk-map li > a {
+    animation: wk-pop 800ms calc(500ms + var(--i) * 140ms) var(--out) backwards;
+  }
+}
+@keyframes wk-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes wk-pop {
+  from { opacity: 0; transform: translateY(26px) scale(0.92); }
+}
+@keyframes wk-settle {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+/*
+ * ---------- Awards ----------
+ * A line comes in from the left at first place, steps down to second and runs
+ * on. The apps stand on it; what they won is written underneath.
+ */
+.aw {
+  --stage: 400px;
+  --drop: 70px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin-top: 20px;
+  scroll-margin-top: 90px;
+}
+.aw-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.aw-item + .aw-item {
+  margin-top: var(--drop);
+}
+.aw-stage {
+  position: relative;
+  height: var(--stage);
+  overflow: hidden;
+  border-radius: 28px 28px 0 0;
+  background: radial-gradient(ellipse 62% 92% at 50% 100%, color-mix(in srgb, var(--line) 34%, transparent), transparent);
+}
+.aw-copy {
+  flex: 1;
+  padding: 34px 36px 22px;
+  border-radius: 0 0 28px 28px;
+  background: color-mix(in srgb, var(--line) 15%, var(--base, var(--paper)));
+  color: var(--ink-soft);
+}
+.wk[data-mode="dark"] .aw-copy {
+  background: color-mix(in srgb, var(--line) 20%, #0a1122);
+}
+.wk .aw-item[data-rank="1"] .aw-copy {
+  --link: color-mix(in srgb, var(--route-end) 75%, #fff);
+  --ink: var(--home-contact-text);
+  --ink-soft: var(--home-contact-soft);
+  --hair: rgba(255, 255, 255, 0.34);
+  background: linear-gradient(120deg, var(--home-contact-from), var(--home-contact-to));
+}
+.wk[data-mode="dark"] .aw-item[data-rank="1"] .aw-copy {
+  background: linear-gradient(120deg, #1d3d80, #12244f);
+}
+/* First place is written larger. */
+.aw-item[data-rank="1"] .aw-copy {
+  padding-block: 42px 30px;
+}
+.aw-item[data-rank="1"] .aw-result {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+.aw-item[data-rank="1"] .aw-competition {
+  font-size: 1.1875rem;
+}
+.aw-item:not([data-rank="1"]) .aw-copy {
+  --link: var(--link-deep);
+}
+.aw-result {
+  color: var(--link);
+  font-family: var(--font-portfolio-heading), var(--system);
+  font-size: clamp(2.125rem, 3.6vw, 2.875rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.wk[lang="zh-TW"] .aw-result {
+  letter-spacing: 0;
+}
+.aw-competition {
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.aw-competition span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+.aw-project {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.wk .aw-project .work-card-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.5rem;
+}
+.wk .aw-item .work-card-title a::before {
+  inset: 0;
+}
+.aw-item:has(.work-card-title a:focus-visible) {
+  outline: 3px solid var(--home-primary);
+  outline-offset: 4px;
+  border-radius: 28px;
+}
+.aw-project > p {
+  margin-top: 8px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+/* The devices stand on the line, so the laptop's base rests on it. */
+.aw [data-kind="laptop-phone"] .wk-laptop {
+  top: auto;
+  bottom: 14px;
+  left: 20%;
+  width: 74%;
+}
+.aw [data-kind="laptop-phone"] .wk-phone {
+  top: auto;
+  bottom: -40px;
+  left: 5%;
+  width: min(34%, 190px);
+}
+.aw [data-kind="phones"] .wk-phone {
+  top: auto;
+  bottom: -14px;
+  left: 12%;
+  width: min(36%, 210px);
+}
+.aw [data-kind="phones"] .wk-phone:last-child {
+  bottom: -72px;
+  left: 52%;
+}
+/* The same streets as on the home page, drawn for a light ground. */
+.aw .wk-plan {
+  mask-image: linear-gradient(transparent, #000 40%), linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  mask-composite: intersect;
+}
+.aw .wk-plan-streets {
+  stroke: color-mix(in srgb, var(--home-primary) 16%, transparent);
+}
+.aw .wk-plan .wk-plan-route {
+  stroke: var(--line);
+  opacity: 0.45;
+}
+.aw .wk-plan-drop {
+  fill: var(--paper);
+  stroke: var(--line);
+}
+.aw .wk-phone:last-child {
+  transition: translate 500ms var(--out);
+}
+.aw-item:is(:hover, :focus-within) .wk-phone:last-child {
+  translate: 0 -10px;
+}
+.aw-item:hover .wk-text-link svg {
+  transform: translateX(4px);
+}
+/* The line itself, uncovered from left to right. */
+.aw-line {
+  position: absolute;
+  inset: 0 calc(var(--bleed) * -1);
+  z-index: 1;
+  clip-path: inset(0 calc((1 - var(--in, 1)) * 100%) 0 0);
+  pointer-events: none;
+}
+.aw-line > * {
+  position: absolute;
+  top: calc(var(--stage) - 3px);
+}
+.aw-line i {
+  height: 6px;
+  background: var(--home-primary);
+}
+.aw-line i:first-child {
+  left: 0;
+  right: calc(50% + 20px);
+}
+.aw-line i:last-child {
+  top: calc(var(--stage) + var(--drop) - 3px);
+  left: calc(50% + 20px);
+  right: 0;
+}
+.aw-line svg {
+  left: calc(50% - 20px);
+  fill: none;
+  stroke: var(--home-primary);
+  stroke-width: 6;
+}
+
+/* ---------- Selected work ---------- */
+.pf-cards {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 72px;
+}
+.pf-cards > [data-shape="film"] { grid-column: 1 / -1; }
+.pf-cards > [data-shape="plain"] { grid-column: span 6; }
+
+/*
+ * One line keeps the reader company past the selected work: in from the left
+ * edge, a stop at every row, and out again to join the five fields below.
+ */
+.pf-track,
+.pf-stop {
+  display: none;
+}
+@media (min-width: 1180px) {
+  .pf-cards {
+    position: relative;
+    grid-template-rows: repeat(var(--rows), auto);
+  }
+  .pf-track {
+    position: absolute;
+    top: -36px;
+    bottom: -64px;
+    left: calc(var(--bleed) * -1);
+    display: block;
+    width: calc(var(--bleed) - 34px);
+    pointer-events: none;
+  }
+  /* The way ahead, faint; the way travelled; and the traveller, as on the home page. */
+  .pf-track::before,
+  .pf-track b {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: solid var(--home-primary);
+    border-width: 6px 6px 6px 0;
+    border-radius: 0 30px 30px 0;
+  }
+  .pf-track::before {
+    opacity: 0.16;
+  }
+  .pf-track b {
+    clip-path: inset(0 0 calc((1 - var(--in, 1)) * 100%) 0);
+  }
+  .pf-track u {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 6px;
+    transform: translateY(calc(var(--in, 1) * 100%));
+  }
+  .pf-track u::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: -6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--home-primary);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--home-primary) 24%, transparent);
+    /* Gone in the two bends, where the line leaves the margin. */
+    transform: scale(clamp(0, min(var(--in, 1) - 0.03, 0.97 - var(--in, 1)) * 40, 1));
+  }
+  .pf-stop {
+    position: absolute;
+    grid-column: 1;
+    top: 50%;
+    left: -34px;
+    display: block;
+    width: 34px;
+    height: 6px;
+    margin-top: -3px;
+    pointer-events: none;
+  }
+  /* The branch reaches the card once the line has reached the stop. */
+  .pf-stop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--home-primary);
+    transform: scaleX(clamp(0, (var(--in, 1) - 0.62) * 8, 1));
+    transform-origin: 0 50%;
+  }
+  .pf-stop::after {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -14px;
+    width: 22px;
+    height: 22px;
+    border: 5px solid var(--home-primary);
+    border-radius: 50%;
+    background: var(--paper);
+    transform: scale(clamp(0, (var(--in, 1) - 0.58) * 9, 1));
+  }
+}
+
+/* ---------- Fields: the bundle comes in from the left and fans out ---------- */
+.wk-lines {
+  --pitch: 12px;
+  --label: 14.5rem;
+  --trunk: 76px;
+  /* The picture each line carries, and the space after it. */
+  --window: 154px;
+  /* Room above the first row for the bundle to turn in. */
+  --turn: 92px;
+  position: relative;
+  display: grid;
+  /* Equal rows, so each line knows how far up its trunk has to reach. */
+  grid-auto-rows: 1fr;
+  margin-top: 20px;
+  padding-top: calc(var(--turn) + 6px);
+}
+.wk-lines > li {
+  --lane: calc((4 - var(--row)) * var(--pitch));
+  --rise: calc(var(--row) * 100% + var(--turn) - var(--row) * var(--pitch));
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 40px;
+  min-height: 128px;
+  padding: 0 0 26px calc(var(--trunk) + 16px);
+}
+/* The trunk of each line, its corner, and the street it turns into. */
+.wk-lines > li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--rise) * -1 + 38px);
+  bottom: calc(100% - 17px);
+  left: var(--lane);
+  width: calc(var(--trunk) - var(--lane));
+  border: solid var(--line);
+  border-width: 0 0 6px 6px;
+  border-bottom-left-radius: 24px;
+}
+/* The bend at the top, running off the left edge of the window. */
+.wk-lines > li::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--rise) * -1);
+  left: calc(var(--bleed) * -1);
+  width: calc(var(--bleed) + var(--lane) + 6px);
+  height: 40px;
+  border: solid var(--line);
+  border-width: 6px 6px 0 0;
+  border-top-right-radius: calc(34px - var(--row) * 3px);
+}
+.wk-lines h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.wk-lines h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.wk-lines h3 a::before {
+  content: "";
+  position: absolute;
+  inset: -8px auto auto calc(var(--trunk) + 6px);
+  width: calc(var(--label) + 16px);
+  height: 72px;
+}
+.wk-lines h3 svg {
+  width: 16px;
+  height: 16px;
+  color: var(--link);
+  transition: transform 400ms var(--out);
+}
+.wk-lines h3 a:hover {
+  color: var(--link);
+}
+.wk-lines h3 a:hover svg {
+  transform: translateX(4px);
+}
+.wk-lines > li > p {
+  grid-column: 1;
+  margin-top: 2px;
+  color: var(--home-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.wk-lines ul {
+  position: relative;
+  display: grid;
+  grid-area: 1 / 2 / span 2;
+  grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
+  gap: 0 10px;
+  padding: 38px 0 0 var(--window);
+}
+.wk-lines ul::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 0;
+  /* Runs off the page: there is more to come on every line. */
+  right: calc(var(--bleed) * -1);
+  height: 6px;
+  border-radius: 3px 0 0 3px;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+.wk-lines ul li {
+  position: relative;
+}
+.wk-lines ul a {
+  display: block;
+  max-width: 11rem;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+/* Chinese names keep whole words together while they fit. */
+.wk[lang="zh-TW"] .wk-lines ul a {
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.wk-lines ul a::after {
+  content: "";
+  position: absolute;
+  top: -34px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: scale 400ms var(--out);
+}
+.wk-lines ul a:is(:hover, :focus-visible) {
+  color: var(--link);
+}
+.wk-lines ul a:is(:hover, :focus-visible)::after {
+  scale: 1.35;
+}
+/* One picture per line: its first project, or the stop you point at. */
+.wk-lines-peek {
+  position: absolute;
+  top: -66px;
+  /* Every stop's picture lies in the same window, before the first stop. */
+  left: calc(var(--window) * -1 - var(--i) * (100% + 10px));
+  width: 124px;
+  height: 84px;
+  border: 4px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity 260ms;
+  pointer-events: none;
+}
+.wk-lines-peek .wk-thumb {
+  border-radius: 13px;
+}
+.wk-lines ul li:first-child .wk-lines-peek {
+  opacity: 1;
+}
+.wk-lines ul a:is(:hover, :focus-visible) .wk-lines-peek {
+  z-index: 1;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The row itself stays put; its line is drawn and its stops follow. */
+  .wk [data-motion] .wk-lines > li[data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .wk [data-motion] .wk-lines > li::after {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 350ms linear;
+  }
+  .wk [data-motion] .wk-lines > li::before {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 450ms 250ms cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  .wk [data-motion] .wk-lines ul::before {
+    transform: scaleX(0);
+    transition: transform 1s 150ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .wk [data-motion] .wk-lines ul a::after {
+    transform: scale(0);
+    transition: transform 500ms calc(200ms + var(--i) * 110ms) var(--out), scale 400ms var(--out);
+  }
+  .wk [data-motion] .wk-lines > li[data-in]:is(li)::before,
+  .wk [data-motion] .wk-lines > li[data-in]:is(li)::after {
+    clip-path: inset(0);
+  }
+  .wk [data-motion] .wk-lines > li[data-in] ul::before,
+  .wk [data-motion] .wk-lines > li[data-in] ul a::after {
+    transform: none;
+  }
+}
+
+/* ---------- About ---------- */
+.pf-about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+.pf-about > div > p {
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.pf-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin-top: 14px;
+}
+.pf-roles li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.pf-roles li:first-child {
+  padding-top: 8px;
+}
+.pf-roles li:last-child {
+  border-bottom: 0;
+}
+.pf-roles span {
+  color: var(--link);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.pf-roles h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.pf-roles p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Contact ---------- */
+.wk-contact {
+  padding-top: clamp(84px, 9vw, 128px);
+}
+.wk-panel {
+  --deep: #0f1a38;
+  --mid: #1c3b86;
+  --arrive: #dbeafe;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(44px, 5vw, 68px) clamp(24px, 5vw, 64px);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 50% 90% at 100% 100%, rgba(129, 120, 248, 0.45), transparent),
+    radial-gradient(ellipse 50% 90% at 0 0, rgba(96, 165, 250, 0.4), transparent),
+    linear-gradient(120deg, var(--mid), var(--deep));
+  color: #fff;
+}
+.wk[data-mode="color"] .wk-panel {
+  --deep: #250a55;
+  --mid: #5b21b6;
+  --arrive: #fde68a;
+  background:
+    radial-gradient(ellipse 50% 90% at 100% 100%, rgba(250, 190, 40, 0.36), transparent),
+    radial-gradient(ellipse 50% 90% at 0 0, rgba(192, 132, 252, 0.4), transparent),
+    linear-gradient(120deg, var(--mid), var(--deep));
+}
+.wk[data-mode="dark"] .wk-panel {
+  --deep: #0b1430;
+  --mid: #162f6c;
+  box-shadow: inset 0 0 0 1px rgba(148, 178, 232, 0.2);
+}
+.wk-panel > div {
+  position: relative;
+  max-width: 30rem;
+}
+.wk-panel > svg {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 54%;
+  height: 100%;
+  overflow: visible;
+}
+.wk-panel > svg path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--line) 78%, #fff);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--in, 1) * 1.02);
+}
+.wk-panel svg [data-line="systems"] {
+  stroke: #dbe6fb;
+}
+.wk-panel > svg rect {
+  fill: var(--deep);
+  stroke: #fff;
+  stroke-width: 6;
+  /* The station opens as its lines pull in. */
+  opacity: calc((var(--in, 1) - 0.6) * 4);
+}
+.wk .wk-panel h2 {
+  color: #fff;
+  font-size: clamp(1.875rem, 4vw, 3rem);
+}
+.wk-panel p {
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.7;
+}
+.wk-mail {
+  display: inline-block;
+  margin-top: 26px;
+  padding-bottom: 4px;
+  background: linear-gradient(var(--arrive), var(--arrive)) 0 100% / 100% 2px no-repeat;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  transition: background-size 500ms var(--out);
+}
+.wk-mail:hover {
+  background-size: 0 2px;
+}
+.wk-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.wk .wk-panel .wk-button-line {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4);
+}
+.wk .wk-panel .wk-button-line:hover {
+  background: #fff;
+  color: var(--deep);
+}
+.wk-panel :focus-visible {
+  outline-color: #fff;
+}
+/* Brand colours on hover, as on the home page. */
+.wk .rh-social {
+  display: flex;
+}
+.wk .rh-social a {
+  --brand: #fff;
+  --on-brand: #24292f;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.84);
+  transition: color 200ms;
+}
+.wk .rh-social [data-brand="linkedin"] {
+  --brand: #0a66c2;
+  --on-brand: #fff;
+}
+.wk .rh-social [data-brand="instagram"] {
+  --brand: radial-gradient(circle at 28% 108%, #fdd87a 4%, #f9793a 28%, #dd2a7b 56%, #8134af 80%, #515bd4);
+  --on-brand: #fff;
+}
+.wk .rh-social a::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 12px;
+  background: var(--brand);
+  opacity: 0;
+  scale: 0.7;
+  transition: opacity 200ms, scale 400ms var(--out);
+}
+.wk .rh-social a:is(:hover, :focus-visible) {
+  color: var(--on-brand);
+}
+.wk .rh-social a:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  scale: 1;
+}
+.wk .rh-social svg {
+  position: relative;
+  width: 19px;
+  height: 19px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .pf-hero {
+    grid-template-columns: minmax(0, 19.5rem) minmax(0, 1fr);
+  }
+  [data-award] .wk-map-name {
+    width: 9.5rem;
+  }
+  /* Each field is a row of picture stops, as on the map, to swipe along. */
+  .wk-lines {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 26px;
+    margin-top: 28px;
+    padding-top: 0;
+  }
+  .wk-lines > li {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .wk-lines > li::before,
+  .wk-lines > li::after,
+  .wk-lines ul::before,
+  .wk-lines h3 a::before,
+  .wk-lines ul a::after {
+    content: none;
+  }
+  .wk-lines h3 a {
+    min-height: 32px;
+  }
+  .wk-lines > li > p {
+    margin-top: 0;
+  }
+  .wk-lines ul {
+    display: flex;
+    gap: 0;
+    margin: 2px calc(var(--bleed) * -1) 0;
+    padding: 12px var(--bleed) 6px;
+    overflow-x: auto;
+    scroll-padding-inline: var(--bleed);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .wk-lines ul li {
+    position: relative;
+    flex: 0 0 auto;
+    padding-right: 18px;
+    scroll-snap-align: start;
+  }
+  .wk-lines ul li:last-child {
+    flex-grow: 1;
+    padding-right: 0;
+  }
+  .wk-lines ul li::before {
+    content: "";
+    position: absolute;
+    top: 39px;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--line);
+  }
+  .wk-lines ul li:first-child::before {
+    left: calc(var(--bleed) * -1);
+  }
+  .wk-lines ul li:last-child::before {
+    right: calc(var(--bleed) * -1);
+  }
+  .wk.portfolio-theme .wk-lines ul a {
+    position: relative;
+    display: block;
+    width: 122px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .wk-lines ul li .wk-lines-peek:is(span) {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 122px;
+    height: 84px;
+    margin-bottom: 8px;
+    border-width: 3px;
+    border-radius: 14px;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+  }
+  .wk-lines-peek .wk-thumb {
+    border-radius: 10px;
+  }
+  .wk-panel > svg {
+    right: -90px;
+  }
+  .wk-panel p {
+    max-width: 20rem;
+  }
+}
+@media (max-width: 960px) {
+  .pf-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 36px;
+  }
+  .pf-intro {
+    padding-bottom: 28px;
+  }
+  [data-award] .wk-map-name {
+    width: 11.25rem;
+  }
+  .wk-map {
+    width: 100%;
+    max-width: 720px;
+  }
+  .aw [data-kind="laptop-phone"] .wk-laptop {
+    left: 14%;
+    width: 82%;
+  }
+  .aw {
+    --stage: 330px;
+    gap: 0 28px;
+  }
+  .aw-copy {
+    padding: 28px 26px 18px;
+  }
+  .aw-item[data-rank="1"] .aw-copy {
+    padding-block: 32px 24px;
+  }
+  .aw [data-kind="phones"] .wk-phone {
+    left: 5%;
+    width: 42%;
+  }
+  .aw [data-kind="phones"] .wk-phone:last-child {
+    left: 53%;
+    bottom: -56px;
+  }
+}
+@media (max-width: 760px) {
+  .pf-cards {
+    gap: 18px;
+  }
+  .pf-about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wk-panel {
+    padding-bottom: 190px;
+  }
+  .wk-panel p {
+    max-width: none;
+  }
+  .wk-panel > svg {
+    inset: auto 0 0;
+    width: 100%;
+    height: 180px;
+  }
+}
+@media (max-width: 640px) {
+  .pf-hero {
+    padding-top: 28px;
+  }
+  .pf-cards {
+    gap: 14px;
+  }
+  /* One under the other; each winner keeps its own stretch of line. */
+  .aw {
+    --stage: 310px;
+    display: block;
+  }
+  .aw-item + .aw-item {
+    margin-top: 40px;
+  }
+  .aw-line {
+    display: none;
+  }
+  .aw-copy::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--stage) - 3px);
+    left: calc(var(--bleed) * -1);
+    width: 100vw;
+    height: 6px;
+    background: var(--home-primary);
+  }
+  .wk-map {
+    width: auto;
+    aspect-ratio: 350 / 500;
+  }
+  .wk-map-wide {
+    display: none;
+  }
+  .wk-map-small {
+    display: block;
+  }
+  .wk-map li {
+    top: var(--sy);
+    left: var(--sx);
+    width: var(--sw);
+  }
+  .wk-map .wk-thumb {
+    border-width: 3px;
+    border-radius: 18px;
+  }
+  .wk-map li:not([data-award]) .wk-thumb {
+    border-radius: 14px;
+  }
+  .wk-map li:not([data-award]) .wk-map-name {
+    width: 100%;
+  }
+  .wk-map-name strong {
+    font-size: 0.875rem;
+  }
+  [data-award] .wk-map-name {
+    left: calc(100% + 14px);
+    width: 9rem;
+  }
+  [data-award] .wk-map-name strong {
+    font-size: 1.5rem;
+  }
+  .wk-map-name em {
+    font-size: 1rem;
+  }
+  .wk-map-name span {
+    font-size: 0.8125rem;
+  }
+  .pf-roles li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
