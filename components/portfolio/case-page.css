@@ -1,0 +1,868 @@
+/*
+ * One project. Its field's colour is the line of this page: it carries the
+ * contents list, the architecture and the way to the next project.
+ */
+
+/* ---------- Opening ---------- */
+.cs-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 32px clamp(32px, 4.5vw, 64px);
+  padding-top: 28px;
+}
+.wk .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0 0 18px;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.back-link svg {
+  width: 16px;
+  height: 16px;
+  rotate: 180deg;
+  transition: transform 400ms var(--out);
+}
+.back-link:hover {
+  color: var(--link);
+}
+.back-link:hover svg {
+  transform: translateX(4px);
+}
+.wk .cs-intro h1 {
+  margin-top: 8px;
+  font-size: clamp(2.125rem, 4.2vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+}
+.wk[lang="zh-TW"] .cs-intro h1 {
+  letter-spacing: 0;
+  line-height: 1.2;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.cs-summary {
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.cs-stage {
+  position: relative;
+  aspect-ratio: 1.24;
+  overflow: hidden;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--line) 18%, var(--base, var(--paper)));
+}
+/* Pictures and drawings made for a wide frame keep it. */
+.wk .cs-stage:has([data-kind="scene"], [data-kind="drawing"]) {
+  aspect-ratio: 1.88;
+}
+.wk .cs-stage:has([data-kind="scene"], .wk-grid) {
+  aspect-ratio: 2;
+}
+.wk .cs-stage [data-kind="scene"] img {
+  transform: none;
+}
+.wk[data-mode="dark"] .cs-stage {
+  background: color-mix(in srgb, var(--line) 22%, #0a1122);
+}
+.wk .cs-stage[data-dark] {
+  background: linear-gradient(135deg, var(--home-contact-from), var(--home-contact-to));
+}
+.wk[data-mode="dark"] .cs-stage[data-dark] {
+  background: linear-gradient(135deg, #1a3672, #101f45);
+}
+.cs-stage [data-kind="phones"] .wk-phone {
+  left: 9%;
+  width: min(38%, 232px);
+}
+.cs-stage [data-kind="phones"] .wk-phone:last-child {
+  left: 53%;
+}
+.cs-stage .wk-plan {
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+}
+.cs-visual figcaption {
+  margin-top: 10px;
+  color: var(--home-muted);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+/* ---------- Facts ---------- */
+.cs-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 28px clamp(32px, 4.5vw, 64px);
+  padding-top: clamp(48px, 5vw, 72px);
+}
+.wk .cs-contribution h2 {
+  font-size: 1.375rem;
+}
+.cs-contribution p {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.cs-facts dl > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.cs-facts dl > div:first-child {
+  padding-top: 3px;
+}
+.cs-facts dl > div:last-child {
+  border: 0;
+}
+.cs-facts dt {
+  color: var(--home-muted);
+  font-size: 0.9375rem;
+}
+.cs-facts dd {
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+/* ---------- Pictures ---------- */
+.case-gallery-disclosure {
+  padding-top: 40px;
+}
+.case-gallery-disclosure > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  padding: 8px 20px 8px 8px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1.5px var(--home-divider);
+  color: var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  transition: background 200ms;
+}
+.case-gallery-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.case-gallery-disclosure > summary::after {
+  content: "+";
+  color: var(--link);
+  font-size: 1.25rem;
+}
+.case-gallery-disclosure[open] > summary::after {
+  content: "\2212";
+}
+.case-gallery-disclosure > summary:hover {
+  background: var(--wash);
+}
+.cs-gallery-strip {
+  display: flex;
+  gap: 6px;
+}
+.cs-gallery-strip img {
+  width: 84px;
+  height: 56px;
+  border-radius: 11px;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.cs-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: start;
+  gap: 32px 24px;
+  padding-top: 28px;
+}
+:is(.cs-gallery, .cs-inset) img,
+.cs-video video {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--hair);
+}
+:is(.cs-gallery, .cs-inset, .cs-video) figcaption,
+.cs-video details {
+  margin-top: 12px;
+  color: var(--home-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.cs-video {
+  padding-top: 40px;
+}
+.cs-video video {
+  max-height: 650px;
+  background: #101820;
+}
+.cs-video summary {
+  min-height: 44px;
+  color: var(--link);
+  line-height: 44px;
+  cursor: pointer;
+}
+
+/* ---------- Contents: the field's line, a stop for every section ---------- */
+.cs-layout {
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+  gap: 0 clamp(48px, 6vw, 88px);
+  margin-top: clamp(64px, 7vw, 96px);
+}
+.cs-layout > * {
+  min-width: 0;
+}
+.wk .case-toc nav {
+  position: sticky;
+  top: 100px;
+  display: grid;
+}
+.wk .case-toc a {
+  position: relative;
+  display: block;
+  padding: 8px 0 8px 36px;
+  color: var(--home-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  transition: color 200ms;
+}
+/* From this stop to the next. */
+.case-toc a::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 7px;
+  width: 6px;
+  height: 100%;
+  background: var(--line);
+  opacity: 0.26;
+  transition: opacity 300ms;
+}
+.case-toc a:last-child::before {
+  content: none;
+}
+.case-toc a::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border: 5px solid color-mix(in srgb, var(--line) 40%, var(--paper));
+  border-radius: 50%;
+  background: var(--paper);
+  transition: border-color 300ms, scale 400ms var(--out);
+}
+/* What has been read is travelled line. */
+.case-toc a:has(~ a[aria-current])::before {
+  opacity: 1;
+}
+.case-toc a:is([aria-current], :has(~ a[aria-current]))::after {
+  border-color: var(--line);
+}
+.case-toc a[aria-current]::after {
+  scale: 1.25;
+}
+.wk .case-toc a:is(:hover, [aria-current]) {
+  color: var(--ink);
+}
+.case-toc a[aria-current] {
+  font-weight: 600;
+}
+
+/* ---------- Text ---------- */
+.wk .case-section {
+  margin: 0;
+  padding: 0 0 clamp(48px, 5vw, 68px);
+  border: 0;
+  scroll-margin-top: 96px;
+}
+.wk .case-section h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+/* Reflections speak a little more quietly than the work itself. */
+.wk .case-section:is([data-layout="split"], #challenges-and-tradeoffs, #tradeoffs, #lessons, #next-steps) h2 {
+  font-size: 1.375rem;
+}
+.wk[lang="zh-TW"] .case-section h2 {
+  letter-spacing: 0;
+}
+.wk .case-section > :is(p, ul) {
+  max-width: 44rem;
+  margin-bottom: 16px;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+/* Every section opens with its point. */
+.wk .case-section > h2 + p {
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+.wk .case-section > ul {
+  padding-left: 0;
+  list-style: none;
+}
+.wk .case-section > ul > li {
+  position: relative;
+  margin-bottom: 10px;
+  padding-left: 26px;
+}
+.case-section:not(.cs-evidence) > ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+/* What I did myself stands out from what the team did. */
+.wk .case-section#my-role {
+  margin-bottom: clamp(48px, 5vw, 68px);
+  padding: 30px 32px 18px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--line) 13%, var(--base, var(--paper)));
+}
+/* The same words in two columns, so the page breathes. */
+@media (min-width: 1100px) {
+  .case-section[data-layout="split"] {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 0 44px;
+  }
+  .case-section[data-layout="split"] > h2 {
+    grid-column: 1 / -1;
+  }
+  .wk .case-section[data-layout="split"] > h2 + p + p {
+    padding-left: 24px;
+    border-left: 4px solid color-mix(in srgb, var(--line) 45%, var(--paper));
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+}
+/* The part of the app the section is about. */
+.wk .case-section[data-layout="screen"] {
+  position: relative;
+  min-height: 430px;
+  margin-bottom: clamp(48px, 5vw, 68px);
+  padding: 34px 322px 22px 34px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+.cs-screen {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 292px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--line) 20%, var(--base, var(--paper)));
+}
+.wk[data-mode="dark"] .cs-screen {
+  background: color-mix(in srgb, var(--line) 26%, #0a1122);
+}
+.cs-screen .wk-phone {
+  top: 34px;
+  left: 30px;
+  width: 232px;
+  padding-top: 14px;
+  transform: translateY(calc((1 - var(--in, 1)) * 140px));
+}
+.cs-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* What came of it. */
+.wk .case-section[data-layout="band"] {
+  --ink: var(--home-contact-text);
+  --ink-soft: var(--home-contact-soft);
+  margin-bottom: clamp(48px, 5vw, 68px);
+  padding: 34px 36px 20px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, var(--home-contact-from), var(--home-contact-to));
+}
+.wk[data-mode="dark"] .case-section[data-layout="band"] {
+  background: linear-gradient(120deg, #1a3672, #101f45);
+}
+/* Features and topics: stops along the line, four across where there is room. */
+.wk .case-section[data-layout="stops"] > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 0;
+  max-width: none;
+  margin-top: 26px;
+}
+@media (min-width: 1100px) {
+  .wk .case-section[data-layout="stops"] > ul:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.wk .case-section[data-layout="stops"] > ul > li {
+  margin: 0;
+  padding: 38px 24px 0 0;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.case-section[data-layout="stops"] > ul > li::before {
+  top: 7px;
+  width: 100%;
+  height: 6px;
+  border-radius: 0;
+}
+.case-section[data-layout="stops"] > ul > li:nth-child(2n)::before {
+  border-radius: 0 3px 3px 0;
+}
+.case-section[data-layout="stops"] > ul > li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.cs-inset {
+  padding-bottom: clamp(48px, 5vw, 68px);
+}
+.wk .code-example {
+  margin: 24px 0 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #0f1a38;
+  color: #dbe6fb;
+}
+.wk[data-mode="color"] .code-example {
+  background: #2a1156;
+  color: #ede6ff;
+}
+.wk .code-example figcaption {
+  padding: 14px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font: 500 0.875rem/1.5 var(--font-portfolio-body), var(--system);
+}
+.wk .code-example pre {
+  padding: 20px 22px;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.75;
+}
+.wk .code-example pre:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+
+/* ---------- Architecture: stations in the order things pass through ---------- */
+.wk .architecture-diagram {
+  margin: 26px 0 0;
+  padding: 28px 30px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+  background: var(--card);
+}
+.wk .architecture-diagram figcaption {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.wk .architecture-nodes {
+  margin: 20px 0 0;
+}
+.wk .architecture-nodes li {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0 0 22px 40px;
+  border: 0;
+}
+.architecture-nodes li::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 7px;
+  width: 6px;
+  height: 100%;
+  background: var(--line);
+}
+.architecture-nodes li:last-child::before {
+  content: none;
+}
+.architecture-nodes li::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.wk .architecture-nodes strong {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.wk .architecture-nodes li p {
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+/* Across the page when the steps are few, drawn from the first to the last. */
+@media (min-width: 1100px) {
+  .wk .architecture-nodes[data-across] {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0 22px;
+    margin-top: 24px;
+  }
+  .wk .architecture-nodes[data-across] li {
+    padding: 36px 0 18px;
+  }
+  .architecture-nodes[data-across] li::before {
+    top: 10px;
+    left: 0;
+    width: calc(100% + 22px);
+    height: 6px;
+    transform-origin: 0 50%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wk [data-motion] .architecture-nodes[data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .wk [data-motion] .architecture-nodes li {
+    --wait: 0ms;
+  }
+  .wk [data-motion] .architecture-nodes li:nth-child(2) { --wait: 350ms; }
+  .wk [data-motion] .architecture-nodes li:nth-child(3) { --wait: 700ms; }
+  .wk [data-motion] .architecture-nodes li:nth-child(n + 4) { --wait: 1050ms; }
+  .wk [data-motion] .architecture-nodes li::before {
+    clip-path: inset(0 100% 100% 0);
+    transition: clip-path 400ms var(--wait) linear;
+  }
+  .wk [data-motion] .architecture-nodes li::after {
+    transform: scale(0);
+    transition: transform 450ms var(--wait) var(--out);
+  }
+  .wk [data-motion] .architecture-nodes[data-in] li::before {
+    clip-path: inset(0);
+  }
+  .wk [data-motion] .architecture-nodes[data-in] li::after {
+    transform: none;
+  }
+}
+
+/* Keyboard focus stays clear of the bars at the top and the button at the bottom. */
+.cs :is(a, summary, pre) {
+  scroll-margin-block: 160px 120px;
+}
+
+/* ---------- Evidence ---------- */
+.wk .cs-evidence > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0 40px;
+  max-width: none;
+}
+.wk .cs-evidence > ul > li {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--hair);
+}
+.wk .cs-evidence a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--link);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cs-evidence a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cs-evidence svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+.wk .cs-evidence li p {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* ---------- The next stop ---------- */
+/* The list of sections already shows how far along the reader is. */
+.wk:has(.cs-layout) .wk-progress {
+  display: none;
+}
+.cs-next {
+  position: relative;
+  margin-top: 24px;
+  padding-bottom: 48px;
+}
+.cs-next::before {
+  content: "";
+  position: absolute;
+  top: 72px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--line);
+}
+.cs-next a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 30px;
+  width: fit-content;
+  max-width: 100%;
+  padding-right: 34px;
+  border: 4px solid var(--line);
+  border-radius: 24px;
+  background: var(--home-surface-solid);
+  color: var(--ink);
+}
+.cs-next-picture {
+  height: 142px;
+  overflow: hidden;
+  border-radius: 19px 0 0 19px;
+}
+.cs-next .wk-thumb > * {
+  transition: scale 700ms var(--out);
+}
+.cs-next a:hover .wk-thumb > * {
+  scale: 1.05;
+}
+.cs-next small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.cs-next strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-portfolio-heading), var(--system);
+  font-size: clamp(1.25rem, 2.6vw, 1.875rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.cs-next svg:not(.wk-thumb *) {
+  width: 22px;
+  height: 22px;
+  color: var(--link);
+  transition: transform 400ms var(--out);
+}
+.cs-next a:hover > svg {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-intro > *,
+  .cs-visual {
+    animation: cs-settle 900ms var(--out) both;
+  }
+  .cs-visual { animation-delay: 80ms; }
+  .cs-stage .wk-phone,
+  .cs-stage .wk-laptop {
+    animation: cs-rise 1.1s 120ms var(--out) backwards;
+  }
+  .cs-stage .wk-phone:last-child {
+    animation-delay: 240ms;
+  }
+}
+@keyframes cs-settle {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes cs-rise {
+  from { translate: 0 140px; }
+}
+
+@media (max-width: 960px) {
+  .cs-head,
+  .cs-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-stage {
+    aspect-ratio: 1.6;
+  }
+  .cs-stage [data-kind="phones"] .wk-phone {
+    left: 16%;
+    width: min(32%, 232px);
+  }
+  /* The contents lie across the page, to swipe along. */
+  .cs-layout {
+    display: block;
+  }
+  .case-toc {
+    position: sticky;
+    top: 68px;
+    z-index: 40;
+    margin-bottom: 36px;
+  }
+  .wk .case-section {
+    scroll-margin-top: 156px;
+  }
+  .wk .case-toc nav {
+    position: static;
+    display: flex;
+    gap: 0;
+    border: 0;
+    margin-inline: calc(var(--bleed) * -1);
+    padding: 2px 64px 0 var(--bleed);
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--paper);
+    box-shadow: 0 1px 0 var(--hair);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wk .case-toc nav {
+      scroll-behavior: smooth;
+    }
+  }
+  /* There is more to the right. */
+  .case-toc::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--bleed) * -1) 0 auto;
+    width: 64px;
+    background: linear-gradient(90deg, transparent, var(--paper));
+    pointer-events: none;
+  }
+  .wk .case-toc a {
+    flex: none;
+    min-height: 60px;
+    padding: 32px 26px 6px 0;
+    white-space: nowrap;
+  }
+  .case-toc a::before {
+    top: 14px;
+    left: 0;
+    width: 100%;
+    height: 6px;
+  }
+  .case-toc a::after {
+    top: 7px;
+  }
+}
+@media (max-width: 640px) {
+  .cs-head {
+    padding-top: 12px;
+  }
+  .cs-stage {
+    aspect-ratio: 1.15;
+    border-radius: 24px;
+  }
+  .cs-stage [data-kind="phones"] .wk-phone {
+    left: 6%;
+    width: 42%;
+  }
+  .cs-facts dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 10px 0;
+  }
+  .wk .case-section {
+    padding-bottom: 40px;
+  }
+  .wk .case-section > :is(p, ul) {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .wk .case-section > h2 + p {
+    font-size: 1.0625rem;
+  }
+  .wk .case-section[data-layout="screen"] {
+    padding: 26px 20px 12px;
+  }
+  .cs-screen {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: 320px;
+    margin: 8px -20px 24px;
+  }
+  .cs-screen .wk-phone {
+    left: calc(50% - 116px);
+  }
+  .case-gallery-disclosure > summary {
+    width: 100%;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .cs-gallery-strip img:nth-child(n + 2) {
+    display: none;
+  }
+  .case-gallery-disclosure > summary::after {
+    margin-left: auto;
+  }
+  .wk .case-section#my-role,
+  .wk .case-section[data-layout="band"],
+  .wk .architecture-diagram {
+    padding-inline: 20px;
+  }
+  .cs-next a {
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    gap: 16px;
+    padding-right: 16px;
+  }
+  .cs-next a > span:not(.cs-next-picture) {
+    padding-block: 14px;
+  }
+  .cs-next strong {
+    font-size: 1.125rem;
+    overflow-wrap: break-word;
+  }
+  .cs-next-picture {
+    height: 100%;
+    min-height: 112px;
+    /* The words set the height; a tall phone picture must not. */
+    position: relative;
+  }
+  .cs-next-picture > .wk-thumb {
+    position: absolute;
+    inset: 0;
+  }
+  .cs-next::before {
+    top: 57px;
+  }
+}

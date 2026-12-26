@@ -1,169 +1,95 @@
 import Link from "next/link";
-import Image from "next/image";
-import { additionalProjects, type AdditionalProject } from "@/lib/project-archive";
-import { getProjectBySlug, type Project } from "@/lib/projects";
-import { projectGalleryMeta } from "@/lib/project-collections";
 import { portfolioHref, type PortfolioLocale } from "@/lib/portfolio-locale";
+import type { ProjectDocument } from "@/lib/project-cms-types";
+import { projectArchiveEntry, projectForLocale, projectGalleryEntry } from "@/lib/project-presentation";
 import ArchiveSearch from "./ArchiveSearch";
-import ProjectArtwork from "./ProjectArtwork";
-import "./project-gallery.css";
+import Icon from "./Icon";
+import { ProjectThumb } from "./ProjectStage";
 
+/** The whole index, field by field: each project is a stop on its field's line. */
 export default function ProjectArchive({
+  documents,
   locale,
   openProjectId,
-  projects = additionalProjects,
-  galleryMeta = projectGalleryMeta,
-  detailSlugs,
-  covers = {},
-  visuals = {},
 }: {
+  documents: ProjectDocument[];
   locale: PortfolioLocale;
   openProjectId?: string;
-  projects?: AdditionalProject[];
-  galleryMeta?: typeof projectGalleryMeta;
-  detailSlugs?: string[];
-  covers?: Record<string, Project["images"][number]>;
-  visuals?: Record<string, Project["visual"]>;
 }) {
   const zh = locale === "zh-TW";
   const language = zh ? "zh" : "en";
   return (
-    <section
-      className="project-archive project-catalog"
-      id="more-work"
-      aria-labelledby="archive-heading"
-    >
-      <header className="catalog-heading">
-        <div>
-          <h2 id="archive-heading">
-            {zh ? "更多專案" : "More projects"}
-          </h2>
-        </div>
-      </header>
+    <section className="pj-more wk-shell" id="more-work" aria-labelledby="archive-heading">
+      <h2 id="archive-heading">{zh ? "依領域瀏覽全部作品" : "All projects by field"}</h2>
       <ArchiveSearch
         locale={locale}
-        entries={projects.map((project) => {
-          const meta = galleryMeta[project.id];
-          const cover = covers[project.id];
-          const hasDistinctSummary = project.summary[language].trim() !== meta.teaser[language].trim();
+        entries={documents.map((document) => {
+          const project = projectArchiveEntry(document, locale);
+          const { category, teaser } = projectGalleryEntry(document);
+          const href = portfolioHref(`/projects/${project.id}`, locale);
           return {
             id: project.id,
-            category: meta.category,
+            category,
             title: project.title,
             summary: project.summary,
             tags: project.stack,
             card: (
               <article
-                className="archive-card gallery-card"
-                key={project.id}
+                className={document.archived ? "pj-item archive-card" : "pj-item"}
                 id={project.id}
                 data-project-id={project.id}
-                data-category={meta.category}
+                data-category={category}
               >
-                <div className={`gallery-cover${cover ? " gallery-cover-with-image" : ""}`}>
-                  {cover ? (
-                    <Image
-                      src={cover.src}
-                      alt={cover.alt}
-                      width={1440}
-                      height={1000}
-                      sizes="(max-width: 760px) 90vw, 400px"
-                      unoptimized={!cover.src.startsWith("/")}
-                      className="gallery-cover-image"
-                    />
-                  ) : (
-                    <ProjectArtwork
-                      slug={project.id}
-                      visual={visuals[project.id]}
-                      title={project.title[language]}
-                      locale={locale}
-                    />
-                  )}
+                <div className="pj-thumb">
+                  <ProjectThumb project={projectForLocale(document, locale)} locale={locale} sizes="260px" />
                 </div>
-                <div className="gallery-card-body">
-                  <h4>{project.title[language]}</h4>
-                  <p className="gallery-teaser">{meta.teaser[language]}</p>
-                  <ul
-                    className="gallery-tech"
-                    aria-label={zh ? "主要技術" : "Key technologies"}
-                  >
+                <div className="pj-row">
+                  <h4>
+                    <Link href={href}>{project.title[language]}</Link>
+                  </h4>
+                  <p className="gallery-teaser">{teaser[language]}</p>
+                  <ul className="wk-tags" aria-label={zh ? "主要技術" : "Key technologies"}>
                     {project.stack.slice(0, 3).map((tag) => (
                       <li key={tag}>{tag}</li>
                     ))}
                   </ul>
-                  <details
-                    className="gallery-details"
-                    open={project.id === openProjectId}
-                  >
-                    <summary>
-                      <span>{zh ? "專案詳情" : "Details"}</span>
-                      <span className="gallery-expand" aria-hidden="true">
-                        +
-                      </span>
-                    </summary>
-                    <div className="gallery-detail-content">
-                      <p className="gallery-kind">{project.kind[language]}</p>
-                      {hasDistinctSummary && (
-                        <p className="archive-summary">
-                          {project.summary[language]}
-                        </p>
+                  <details open={project.id === openProjectId}>
+                    <summary>{zh ? "專案詳情" : "Details"}</summary>
+                    <div className="pj-detail">
+                      <p className="pj-kind">{project.kind[language]}</p>
+                      {project.summary[language].trim() !== teaser[language].trim() && (
+                        <p className="archive-summary">{project.summary[language]}</p>
                       )}
                       <p className="archive-contribution">
                         <strong>{zh ? "我的貢獻" : "My contribution"}</strong>
                         {project.contribution[language]}
                       </p>
                       {project.stack.length > 3 && (
-                        <p className="gallery-full-stack">
-                          <span>{zh ? "其他技術：" : "Also used: "}</span>
-                          {project.stack.slice(3).join(" · ")}
+                        <p>
+                          {zh ? "其他技術：" : "Also used: "}
+                          {project.stack.slice(3).join(zh ? "、" : ", ")}
                         </p>
                       )}
-                      <div className="archive-links">
-                        {(detailSlugs
-                          ? detailSlugs.includes(project.id)
-                          : getProjectBySlug(project.id)) && (
-                          <Link
-                            href={portfolioHref(
-                              `/projects/${project.id}`,
-                              locale,
-                            )}
-                          >
-                            {zh ? "閱讀專案" : "Read project"}
-                          </Link>
-                        )}
+                      <div className="pj-links">
+                        <Link href={href} className="wk-text-link">
+                          {zh ? "閱讀專案" : "Read project"} <Icon />
+                        </Link>
                         {project.repository && (
-                          <a
-                            href={project.repository}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
+                          <a href={project.repository} target="_blank" rel="noreferrer">
                             {zh ? "原始碼" : "Source"}
                           </a>
                         )}
                         {project.demo && (
-                          <a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
+                          <a href={project.demo} target="_blank" rel="noreferrer">
                             {zh ? "查看作品" : "Visit project"}
                           </a>
                         )}
-                        {project.evidence &&
-                          project.evidence !== project.demo && (
-                            <a
-                              href={project.evidence}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {zh ? "參考資料" : "Evidence"}
-                            </a>
-                          )}
-                        {project.sourceLabel && (
-                          <span className="archive-source-note">
-                            {project.sourceLabel[language]}
-                          </span>
+                        {project.evidence && project.evidence !== project.demo && (
+                          <a href={project.evidence} target="_blank" rel="noreferrer">
+                            {zh ? "參考資料" : "Evidence"}
+                          </a>
                         )}
+                        {project.sourceLabel && <span>{project.sourceLabel[language]}</span>}
                       </div>
                     </div>
                   </details>

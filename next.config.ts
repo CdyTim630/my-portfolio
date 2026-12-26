@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { cmsImageHost, cmsImagePath } from "./lib/cms-images";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -6,6 +7,13 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: { "/*": ["./.local-data/**/*"] },
   turbopack: { root: process.cwd() },
   poweredByHeader: false,
+  images: {
+    // Article photos are phone originals of about 1 MB each; an upload never changes.
+    remotePatterns: cmsImageHost
+      ? [{ protocol: "https", hostname: cmsImageHost, pathname: cmsImagePath }]
+      : [],
+    minimumCacheTTL: 2678400,
+  },
   async headers() {
     return [
       {

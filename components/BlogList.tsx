@@ -1,231 +1,163 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import Image from "next/image";
-
-import type { PublicPost as Post, PublicCategory as Category } from "@/lib/public-content";
-import { calculateReadTime } from "@/lib/reading-time";
+import Link from "next/link";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Icon from "@/components/portfolio/Icon";
+import PostRows from "@/components/blog/PostRows";
+import type { PostEntry } from "@/components/blog/article";
 
 interface BlogListProps {
-  posts: Post[];
-  categories: Category[];
+  entries: PostEntry[];
+  categories: string[];
 }
 
-// 根據顏色名稱生成 Tailwind 類別
-function getColorClasses(colorName: string) {
-  const colorMap: Record<string, { bg: string; text: string; border: string; hover: string }> = {
-    blue: {
-      bg: 'bg-blue-50',
-      text: 'text-blue-700',
-      border: 'border-blue-200',
-      hover: 'hover:border-blue-500 hover:bg-blue-100',
-    },
-    emerald: {
-      bg: 'bg-emerald-50',
-      text: 'text-emerald-700',
-      border: 'border-emerald-200',
-      hover: 'hover:border-emerald-500 hover:bg-emerald-100',
-    },
-    purple: {
-      bg: 'bg-purple-50',
-      text: 'text-purple-700',
-      border: 'border-purple-200',
-      hover: 'hover:border-purple-500 hover:bg-purple-100',
-    },
-    amber: {
-      bg: 'bg-amber-50',
-      text: 'text-amber-700',
-      border: 'border-amber-200',
-      hover: 'hover:border-amber-500 hover:bg-amber-100',
-    },
-    rose: {
-      bg: 'bg-rose-50',
-      text: 'text-rose-700',
-      border: 'border-rose-200',
-      hover: 'hover:border-rose-500 hover:bg-rose-100',
-    },
-    cyan: {
-      bg: 'bg-cyan-50',
-      text: 'text-cyan-700',
-      border: 'border-cyan-200',
-      hover: 'hover:border-cyan-500 hover:bg-cyan-100',
-    },
-    pink: {
-      bg: 'bg-pink-50',
-      text: 'text-pink-700',
-      border: 'border-pink-200',
-      hover: 'hover:border-pink-500 hover:bg-pink-100',
-    },
-    indigo: {
-      bg: 'bg-indigo-50',
-      text: 'text-indigo-700',
-      border: 'border-indigo-200',
-      hover: 'hover:border-indigo-500 hover:bg-indigo-100',
-    },
-  };
+const unchanging = () => () => {};
 
-  return colorMap[colorName] || {
-    bg: 'bg-gray-50',
-    text: 'text-gray-700',
-    border: 'border-gray-200',
-    hover: 'hover:border-gray-500 hover:bg-gray-100',
-  };
+/** Keeps the choice in the address, so Back returns to it and it can be shared. */
+function remember(category: string | null, search: string) {
+  const url = new URL(window.location.href);
+  for (const [key, value] of [["category", category], ["q", search.trim()]] as const)
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  try {
+    window.history.replaceState(null, "", url);
+  } catch {
+    // Browsers limit how often this may happen; the next keystroke catches up.
+  }
 }
 
-export default function BlogList({ posts, categories }: BlogListProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+export default function BlogList({ entries, categories }: BlogListProps) {
+  const address = useSyncExternalStore(unchanging, () => window.location.search, () => "");
+  // Until the reader chooses something, the address decides.
+  const [choice, setChoice] = useState<{ category: string | null; search: string } | null>(null);
+  const linked = new URLSearchParams(address);
+  const linkedCategory = linked.get("category");
+  const { category, search } = choice ?? {
+    category: entries.some((entry) => entry.category === linkedCategory) ? linkedCategory : null,
+    search: linked.get("q") ?? "",
+  };
+  const rootRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const query = search.trim();
 
-  // 篩選文章
-  const filteredPosts = selectedCategory === 'All'
-    ? posts
-    : posts.filter(post => post.category === selectedCategory);
+  function choose(category: string | null, search: string) {
+    setChoice({ category, search });
+    remember(category, search);
+  }
+
+  // A row settles as soon as any of it shows, so none can rest beside its stop unaligned.
+  useEffect(() => {
+    const seen = new IntersectionObserver((shown) =>
+      shown.forEach(({ isIntersecting, target }) => {
+        if (isIntersecting) target.setAttribute("data-in", "");
+      }),
+    );
+    rootRef.current!.querySelectorAll("[data-reveal]").forEach((row) => seen.observe(row));
+    return () => seen.disconnect();
+  }, [entries]);
+
+  const count = (name: string) => entries.filter((entry) => entry.category === name).length;
+  const matches = (entry: PostEntry) =>
+    (category === null || entry.category === category) &&
+    [entry.title, entry.summary, entry.category ?? "", entry.text].some((text) =>
+      text.toLowerCase().includes(query.toLowerCase()),
+    );
+  const shown = entries.filter(matches).map((entry) => entry.id);
+  const found = shown.length;
+  const stops = shown.join();
+
+  // The route only measures itself when the page changes size, which a short list does
+  // not do. A new entry stop (its key) makes it look again, once a scroll event wakes it.
+  useEffect(() => {
+    window.dispatchEvent(new Event("scroll"));
+  }, [stops]);
+  // A category without articles would only lead to an empty page.
+  const filters = [
+    { name: null, label: "全部", total: entries.length, color: undefined },
+    ...categories
+      .map((name) => ({
+        name,
+        label: name,
+        total: count(name),
+        color: entries.find((entry) => entry.category === name)?.color,
+      }))
+      .filter(({ total }) => total > 0),
+  ];
 
   return (
-    <>
-      {/* Filter Tags */}
-      <div className="flex flex-wrap gap-2 mb-10 animate-fade-in">
-        {/* All 按鈕 */}
-        <button
-          onClick={() => setSelectedCategory('All')}
-          className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 ${
-            selectedCategory === 'All'
-              ? 'bg-[#18181B] text-white shadow-lg shadow-[#18181B]/25 scale-105'
-              : 'bg-white border-2 border-[#18181B]/10 text-[#3F3F46] hover:border-[#18181B] hover:scale-105 hover:-translate-y-0.5'
-          }`}
-        >
-          <span className="inline-flex items-center gap-1.5">
-            All
-            <span className="rounded-full bg-current/10 px-1.5 py-0.5 text-[10px] opacity-70">
-              {posts.length}
-            </span>
-          </span>
-        </button>
-
-        {/* 分類按鈕 */}
-        {categories.map((category) => {
-          const colors = getColorClasses(category.color);
-          const isActive = selectedCategory === category.name;
-          const count = posts.filter((p) => p.category === category.name).length;
-
-          return (
+    <div ref={rootRef} lang="zh-Hant-TW">
+      <div className="bl-controls">
+        <div className="bl-filters" role="group" aria-label="文章分類">
+          {filters.map(({ name, label, total, color }) => (
             <button
-              key={category.name}
-              onClick={() => setSelectedCategory(category.name)}
-              className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 border-2 ${
-                isActive
-                  ? `${colors.bg} ${colors.text} ${colors.border} shadow-lg scale-105`
-                  : `bg-white border-[#18181B]/10 text-[#3F3F46] ${colors.hover} hover:scale-105 hover:-translate-y-0.5`
-              }`}
+              key={label}
+              type="button"
+              data-topic={color}
+              aria-pressed={category === name}
+              onClick={() => choose(name, search)}
             >
-              <span className="inline-flex items-center gap-1.5">
-                {category.name}
-                <span className={`rounded-full px-1.5 py-0.5 text-[10px] opacity-70 ${isActive ? 'bg-current/10' : 'bg-[#18181B]/10'}`}>
-                  {count}
-                </span>
-              </span>
+              {label}
+              <span>{total}</span>
             </button>
-          );
-        })}
+          ))}
+        </div>
+        <label className="bl-search">
+          <span className="sr-only">搜尋文章</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm9 2-4-4" />
+          </svg>
+          <input
+            ref={searchRef}
+            type="search"
+            value={search}
+            onChange={(event) => choose(category, event.target.value)}
+            placeholder="搜尋文章"
+          />
+          {query && <span aria-hidden="true">{found} 篇</span>}
+        </label>
       </div>
+      <p className="sr-only" role="status">
+        {category || query ? `找到 ${found} 篇文章` : ""}
+      </p>
 
-      {/* Blog Grid */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredPosts && filteredPosts.length > 0 ? (
-          filteredPosts.map((post, idx) => {
-            // 找到該文章分類對應的顏色
-            const category = categories.find(c => c.name === post.category);
-            const colors = getColorClasses(category?.color || 'blue');
-
-            return (
-              <Link
-                key={post.id}
-                href={`/blog/${post.id}`}
-                style={{ animationDelay: `${Math.min(idx * 60, 360)}ms`, animationFillMode: 'both' }}
-                className="blog-preview-card group flex flex-col p-6 rounded-2xl bg-[var(--home-surface)] border border-[var(--home-border)] shadow-[0_14px_34px_-26px_rgba(15,23,42,0.42)] hover:border-[#2563EB]/55 hover:shadow-[0_22px_44px_-24px_rgba(37,99,235,0.32)] hover:-translate-y-2 transition-all duration-300 animate-slide-up"
+      <div className="bl-route" data-filtered={category || query ? "" : undefined}>
+        <i key={stops} className="rh-anchor bl-enter" data-stop="" aria-hidden="true" />
+        <PostRows entries={entries} isHidden={(entry) => !matches(entry)} query={query} />
+        {found === 0 && (
+          <div className="bl-none">
+            <i className="rh-anchor rh-stop" data-stop="" data-side="left" aria-hidden="true" />
+            <p>
+              {entries.length === 0
+                ? "還沒有文章，敬請期待！"
+                : query
+                  ? `${category ? `在「${category}」裡` : ""}找不到和「${query}」有關的文章。`
+                  : "此分類尚無文章。"}
+            </p>
+            {entries.length > 0 && (
+              <button
+                type="button"
+                className="rh-button rh-button-line"
+                onClick={() => {
+                  choose(null, "");
+                  // This button is about to go, so the focus moves on first.
+                  searchRef.current?.focus();
+                }}
               >
-                {/* Cover Image */}
-                <div className="w-full aspect-video rounded-xl bg-gradient-to-br from-[var(--home-surface-muted)] to-[var(--home-border)] mb-5 overflow-hidden">
-                  {post.cover_image ? (
-                    <Image width={800} height={450} unoptimized
-                      src={post.cover_image}
-                      alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[var(--home-muted-soft)] text-sm">
-                      Cover Image
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2 mb-4">
-                  <span className={`px-3 py-1 rounded-lg text-xs font-semibold border ${colors.bg} ${colors.text} ${colors.border}`}>
-                    {post.category}
-                  </span>
-                  <span className="text-xs text-[#71717A]">
-                    {calculateReadTime(post.content)}
-                  </span>
-                  {post.spotify_track_id && (
-                    <span className="ml-auto">
-                      <svg
-                        className="w-4 h-4 text-[#1DB954]"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                      >
-                        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
-                      </svg>
-                    </span>
-                  )}
-                </div>
-
-                <h2 className="text-xl font-bold text-[#09090B] mb-3 group-hover:text-[#2563EB] transition-colors line-clamp-2">
-                  {post.title}
-                </h2>
-
-                {post.excerpt && (
-                  <p className="text-sm text-[#71717A] mb-4 line-clamp-3 flex-grow">
-                    {post.excerpt}
-                  </p>
-                )}
-
-                <div className="flex items-center gap-2 text-sm text-[#71717A] mt-auto pt-4 border-t border-[#18181B]/5">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    />
-                  </svg>
-                  {new Date(post.created_at).toLocaleDateString('zh-TW', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                </div>
-              </Link>
-            );
-          })
-        ) : (
-          <div className="col-span-full text-center py-20">
-            <svg
-              className="w-20 h-20 mx-auto mb-4 text-[#D4D4D8]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1}
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-              />
-            </svg>
-            <p className="text-[#71717A] text-lg">此分類尚無文章</p>
+                顯示全部文章
+              </button>
+            )}
+          </div>
+        )}
+        {found > 0 && (
+          <div className="bl-last">
+            <i className="rh-anchor rh-stop" data-stop="" data-side="left" aria-hidden="true" />
+            <p>文章之外，也可以看看我做過的專案。</p>
+            <Link href="/portfolio" className="rh-text-link">
+              前往作品集 <Icon />
+            </Link>
           </div>
         )}
       </div>
-    </>
+    </div>
   );
 }

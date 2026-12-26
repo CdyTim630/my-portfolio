@@ -1,8 +1,9 @@
 "use client";
 import { useEffect } from "react";
 
-// Sections whose top has passed this line (just below the sticky nav) count as read.
-const READING_LINE = 140;
+// Sections whose top has passed this line count as read. It lies below the place
+// where a followed link lands: 188px on small screens, under the bar of contents.
+const READING_LINE = 220;
 
 /**
  * Marks the table-of-contents link for the section being read with
@@ -24,6 +25,7 @@ export default function CaseTocSpy() {
     if (!entries.length) return;
 
     let frame = 0;
+    let shown: HTMLAnchorElement | undefined;
     function update() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
@@ -37,6 +39,12 @@ export default function CaseTocSpy() {
         for (const { link } of entries) {
           if (link === current.link) link.setAttribute("aria-current", "true");
           else link.removeAttribute("aria-current");
+        }
+        // On small screens the list is a bar that scrolls sideways: keep the stop in it.
+        const bar = current.link.parentElement;
+        if (bar && bar.scrollWidth > bar.clientWidth && shown !== current.link) {
+          shown = current.link;
+          bar.scrollTo({ left: Math.max(0, current.link.offsetLeft - 24) });
         }
       });
     }

@@ -1,0 +1,214 @@
+/*
+ * Project pictures: real screens in the device they run on. The parent gives
+ * the size, `--in` (0 to 1) the arrival, and `--panel` the colour behind it.
+ */
+.wk-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.wk-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Devices ---------- */
+.wk-phone {
+  position: absolute;
+  /* The phone's own status strip, so the rounded corners cut nothing off. */
+  padding-top: 7cqmin;
+  padding-top: min(18px, 4.5cqmin);
+  overflow: hidden;
+  border: 6px solid #10141d;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 30px 50px -22px rgba(4, 10, 28, 0.65);
+}
+.wk-laptop {
+  position: absolute;
+}
+.wk-laptop-screen {
+  overflow: hidden;
+  border: 8px solid #10141d;
+  border-bottom-width: 12px;
+  border-radius: 15px 15px 0 0;
+  background: #fff;
+}
+/* The keyboard deck, seen from the front, with its opening notch. */
+.wk-laptop::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: -6%;
+  width: 112%;
+  height: 14px;
+  border-radius: 2px 2px 14px 14px;
+  background:
+    radial-gradient(46px 7px at 50% 0, #8f99ab 96%, transparent) no-repeat,
+    linear-gradient(#e6eaf1, #a9b3c4);
+  box-shadow: 0 26px 34px -14px rgba(8, 15, 35, 0.5);
+}
+
+/* Two phones, the nearer one lower and quicker to arrive. */
+[data-kind="phones"] .wk-phone {
+  top: 12%;
+  left: 4%;
+  width: min(45%, 232px);
+  transform: translateY(calc((1 - var(--in, 1)) * 130px));
+}
+[data-kind="phones"] .wk-phone:last-child {
+  top: 24%;
+  left: 52%;
+  transform: translateY(calc((1 - var(--in, 1)) * 260px));
+}
+/* A laptop behind one phone. */
+[data-kind="laptop-phone"] .wk-laptop {
+  top: 9%;
+  left: 19%;
+  width: 72%;
+  transform: translateY(calc((1 - var(--in, 1)) * 110px));
+}
+[data-kind="laptop-phone"] .wk-phone {
+  top: 30%;
+  left: 7%;
+  width: min(29%, 210px);
+  background: #fdeff4;
+  transform: translateY(calc((1 - var(--in, 1)) * 230px));
+}
+/* A website alone: larger than its panel, so the interface can be read. */
+[data-kind="laptop"] .wk-laptop {
+  top: 12%;
+  left: 10%;
+  width: 104%;
+  transform: translateY(calc((1 - var(--in, 1)) * 90px));
+}
+[data-kind="laptop"][data-slug="ntu-grade-atlas"] .wk-laptop {
+  width: 112%;
+}
+
+/* Scrolled down to the part that moves. */
+[data-kind="laptop"][data-slug="algorithm-visualizer"] img {
+  margin-top: -24%;
+}
+
+/* ---------- Full pictures and drawings ---------- */
+[data-kind="scene"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+  transform: scale(calc(1.32 - var(--in, 1) * 0.12));
+  transform-origin: 100% 50%;
+}
+[data-kind="scene"][data-slug="god-chose-chicken"] img {
+  object-position: 30% 50%;
+  transform: scale(calc(1.14 - var(--in, 1) * 0.14));
+  transform-origin: 50%;
+}
+:is(.wk-stage, .wk-thumb) > :is(.wk-grid, .wk-plan) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+:is(.wk-grid, .wk-plan) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wk-grid {
+  background: linear-gradient(135deg, var(--home-contact-from), var(--home-contact-to));
+}
+.wk-grid rect {
+  fill: rgba(255, 255, 255, 0.13);
+}
+.wk-plan-streets {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1.5;
+}
+.wk-plan-route {
+  stroke: var(--route-end);
+  stroke-width: 5;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--in, 1) * 1.02);
+}
+.wk-plan .wk-plan-route {
+  stroke-width: 4;
+  opacity: 0.6;
+}
+.wk-plan .wk-plan-route:nth-of-type(n + 4) {
+  stroke: #fff;
+  opacity: 0.28;
+}
+.wk-plan-drop {
+  stroke-opacity: 0.75;
+}
+.wk-plan-drop {
+  fill: #1b2740;
+  stroke: #fff;
+  stroke-width: 3.5;
+}
+.wk-plan-depot {
+  fill: var(--home-primary);
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+/* ---------- Small crops ---------- */
+/* The drawing alone: its caption is for the full size. */
+.wk-thumb-drawing p,
+.wk-thumb-drawing span {
+  display: none;
+}
+.wk-thumb-drawing svg:not(.wk-grid) {
+  scale: 1.3;
+}
+.wk-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--home-surface-muted);
+}
+.wk-stops {
+  background: linear-gradient(135deg, #0f1a38, #1c3b86);
+}
+.wk-stops svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke-linejoin: round;
+}
+/* Rows 1 to 3 of the screenshot, cut between the cards. */
+.wk-stops > span {
+  position: absolute;
+  right: 5%;
+  bottom: 6%;
+  width: 78%;
+  aspect-ratio: 608 / 452;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f4f6fa;
+  box-shadow: 0 14px 26px -12px rgba(0, 0, 0, 0.6);
+}
+.wk-stops > span > img {
+  width: 105.3%;
+  max-width: none;
+  height: auto;
+  margin: -36.3% 0 0 -2.6%;
+  transform: none;
+}
+.wk-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--at);
+  transform: scale(var(--zoom));
+  transform-origin: var(--from);
+}

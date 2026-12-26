@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import CaseTocSpy from "@/components/portfolio/CaseTocSpy";
 import Image from "next/image";
@@ -7,15 +8,26 @@ import Navbar from "@/components/Navbar";
 import HomeThemeSwitcher from "@/components/HomeThemeSwitcher";
 import SiteFooter from "@/components/portfolio/SiteFooter";
 import ArchitectureDiagram from "@/components/portfolio/ArchitectureDiagram";
-import { ProjectVisual } from "@/components/portfolio/ProjectCard";
 import Icon from "@/components/portfolio/Icon";
+import ProjectStage, {
+  hasAppScreens,
+  hasSectionScreen,
+  isCoverArt,
+  ProjectThumb,
+  SectionScreen,
+  stageNote,
+} from "@/components/portfolio/ProjectStage";
+import { projectAward } from "@/components/portfolio/ProjectRecognition";
+import { cardKicker } from "@/components/portfolio/WorkCard";
+import WorkMotion from "@/components/portfolio/WorkMotion";
 import { getPublicProjectDocuments } from "@/lib/project-cms";
 import { seedProjectDocuments } from "@/lib/project-cms-seeds";
 import { projectForLocale } from "@/lib/project-presentation";
-import { getResumeUrl } from "@/lib/site-settings";
+import type { Project } from "@/lib/projects";
 import { siteUrl } from "@/lib/seo";
 import { categoryLabel, portfolioHref } from "@/lib/portfolio-locale";
 import { getPortfolioLocale } from "@/lib/portfolio-locale-server";
+import "@/components/portfolio/case-page.css";
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ lang?: string | string[] }>;
@@ -56,9 +68,20 @@ export async function generateMetadata({
   };
 }
 export const revalidate = 300;
+
+const leadSlugs = ["sigmile", "employa", "one-more-time"];
+/** Reflections and limits: the point on the left, what follows from it beside it. */
+const splitSections = new Set(["problem-and-constraints", "engineering-decisions", "lessons-learned"]);
+
+function sectionLayout(slug: string, section: Project["sections"][number]) {
+  if (hasSectionScreen(slug, section.id)) return "screen";
+  if (section.bullets && (section.id === "features" || section.id === "topics")) return "stops";
+  if (section.id === "results-and-evidence") return "band";
+  if (splitSections.has(section.id) && section.paragraphs.length === 2 && !section.bullets && !section.code)
+    return "split";
+}
 export default async function ProjectPage({ params, searchParams }: Props) {
-  const [resumeUrl, locale, documents, { slug }] = await Promise.all([
-    getResumeUrl(),
+  const [locale, documents, { slug }] = await Promise.all([
     getPortfolioLocale(searchParams),
     getPublicProjectDocuments(),
     params,
@@ -74,13 +97,23 @@ export default async function ProjectPage({ params, searchParams }: Props) {
     (item) =>
       /\.pdf(?:[?#]|$)/i.test(item.url) && /report|報告/i.test(item.label),
   );
-  const next = projectForLocale(
-    documents[
-      (documents.findIndex((item) => item.slug === project.slug) + 1) %
-        documents.length
-    ],
-    locale,
-  );
+  // From one of the strongest to the next, then on through the others.
+  const ordered = [
+    ...leadSlugs.flatMap((lead) => documents.find((item) => item.slug === lead) ?? []),
+    ...documents.filter((item) => !leadSlugs.includes(item.slug)),
+  ];
+  const nextDocument =
+    ordered[(ordered.findIndex((item) => item.slug === project.slug) + 1) % ordered.length];
+  const next = projectForLocale(nextDocument, locale);
+  // One more picture halfway down the text: the first that is not already on top.
+  const inset = project.images[hasAppScreens(project.slug) ? 0 : 1];
+  const insetAfter = project.sections.findIndex(({ id }) => id === "data-flow");
+  const focus = project.category
+    .map((category) => categoryLabel(category, locale))
+    .concat(project.year > 0 ? String(project.year) : [])
+    .join(zh ? "・" : " · ");
+  const awardPhoto = projectAward(project.slug)?.photo;
+  const note = stageNote(project.slug, locale);
   const sectionHref = (id: string) =>
     portfolioHref(`/projects/${project.slug}#${id}`, locale);
   const structuredData = {
@@ -97,205 +130,203 @@ export default async function ProjectPage({ params, searchParams }: Props) {
     },
     inLanguage: locale,
   };
+  // Key art already fills the opening, so there it waits below the text.
+  const pictures = project.images.length > 0 && (
+    <details className="case-gallery-disclosure wk-shell">
+      <summary>
+        <span className="cs-gallery-strip" aria-hidden="true">
+          {project.images.slice(0, 3).map((image) => (
+            <Image
+              key={image.src}
+              src={image.src}
+              alt=""
+              width={240}
+              height={160}
+              unoptimized={!image.src.startsWith("/")}
+            />
+          ))}
+        </span>
+        {isCoverArt(project.slug)
+          ? zh
+            ? "查看完整主視覺"
+            : "View the full key art"
+          : zh
+            ? `查看實際畫面（${project.images.length}）`
+            : `View project screenshots (${project.images.length})`}
+      </summary>
+      <div className="cs-gallery">
+        {project.images.map((image) => (
+          <figure key={image.src}>
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={1280}
+              height={800}
+              sizes="(max-width: 1160px) 100vw, 1100px"
+              unoptimized={!image.src.startsWith("/")}
+            />
+            <figcaption>{image.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </details>
+  );
   return (
     <HomeThemeSwitcher locale={locale}>
-      <div className="site-container">
-        <Navbar resumeUrl={resumeUrl} locale={locale} />
-        <main id="main-content">
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-            }}
-          />
-          <header className="case-header">
-            <Link
-              className="back-link"
-              href={portfolioHref("/projects", locale)}
-            >
-              {zh ? "← 返回作品列表" : "← All projects"}
+      <Navbar locale={locale} />
+      <main id="main-content" className="cs" data-line={sourceProject.collection}>
+        <WorkMotion />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+        <header className="cs-head wk-shell">
+          <div className="cs-intro">
+            <Link className="back-link" href={portfolioHref("/projects", locale)}>
+              <Icon /> {zh ? "所有作品" : "All projects"}
             </Link>
-            <div className="case-hero-grid">
-              <div className="case-hero-copy">
-                <p className="eyebrow">
-                  {project.category
-                    .map((category) => categoryLabel(category, locale))
-                    .join(" / ")}{" "}
-                  {project.year > 0 && (
-                    <>
-                      <span>·</span> {project.year}{" "}
-                    </>
-                  )}
-                  {project.status && (
-                    <>
-                      <span>·</span> {project.status}
-                    </>
-                  )}
-                </p>
-                <h1>
-                  {project.title}
-                  <span className="blue-period">.</span>
-                </h1>
-                <p className="case-summary">{project.summary}</p>
-                <div className="case-actions">
-                  {report && (
-                    <a
-                      className="button-secondary"
-                      href={report.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {zh ? "閱讀完整報告" : "Read full report"}{" "}
-                      <Icon name="external" />
-                    </a>
-                  )}
-                  {project.repository && (
-                    <a
-                      className="button-primary"
-                      href={project.repository}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {zh ? "查看原始碼" : "View source"}{" "}
-                      <Icon name="external" />
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      className="button-secondary"
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {zh ? "線上展示" : "Live demo"} <Icon name="external" />
-                    </a>
-                  )}
-                  {project.evidence.length > 0 && (
-                    <a className="text-link" href={sectionHref("evidence")}>
-                      {zh ? "查看參考資料 ↓" : "Explore the evidence ↓"}
-                    </a>
-                  )}
-                </div>
-              </div>
-              <div className="case-hero-visual">
-                <ProjectVisual project={project} locale={locale} large />
-              </div>
+            <p className="wk-kicker">{cardKicker(project, locale)}</p>
+            <h1>{project.title}</h1>
+            <p className="cs-summary">{project.summary}</p>
+            <div className="cs-actions">
+              {report && (
+                <a className="wk-button wk-button-solid" href={report.url} target="_blank" rel="noreferrer">
+                  {zh ? "閱讀完整報告" : "Read full report"} <Icon name="external" />
+                </a>
+              )}
+              {project.repository && (
+                <a
+                  className={`wk-button ${report ? "wk-button-line" : "wk-button-solid"}`}
+                  href={project.repository}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {zh ? "查看原始碼" : "View source"} <Icon name="external" />
+                </a>
+              )}
+              {project.demo && (
+                <a
+                  className={`wk-button ${report || project.repository ? "wk-button-line" : "wk-button-solid"}`}
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {zh ? "線上展示" : "Live demo"} <Icon name="external" />
+                </a>
+              )}
             </div>
-            <dl className="case-facts">
-              {project.role && (
-                <div>
-                  <dt>{zh ? "我的角色" : "MY ROLE"}</dt>
-                  <dd>{project.role}</dd>
-                </div>
-              )}
-              {project.team && (
-                <div>
-                  <dt>{zh ? "團隊" : "COLLABORATION"}</dt>
-                  <dd>{project.team}</dd>
-                </div>
-              )}
-              {project.stack.length > 0 && (
-                <div>
-                  <dt>{zh ? "使用技術" : "STACK"}</dt>
-                  <dd>{project.stack.join(" · ")}</dd>
-                </div>
-              )}
-            </dl>
-            {project.contribution && (
-              <div className="case-contribution-summary">
-                <p className="eyebrow">{zh ? "個人貢獻" : "MY CONTRIBUTION"}</p>
-                <p>{project.contribution}</p>
+          </div>
+          <figure className="cs-visual">
+            <div className="cs-stage" data-dark={project.slug === "sigmile" ? "" : undefined}>
+              <ProjectStage project={project} locale={locale} eager sizes="(max-width: 960px) 100vw, 900px" />
+            </div>
+            {note && <figcaption>{note}</figcaption>}
+          </figure>
+        </header>
+        <div className="cs-facts wk-shell">
+          {project.contribution && (
+            <div className="cs-contribution">
+              <h2>{zh ? "個人貢獻" : "My contribution"}</h2>
+              <p>{project.contribution}</p>
+            </div>
+          )}
+          <dl>
+            {project.role && project.role !== project.contribution && (
+              <div>
+                <dt>{zh ? "我的角色" : "Role"}</dt>
+                <dd>{project.role}</dd>
               </div>
             )}
-          </header>
-          {project.images.length > 0 && (
-            <details className="case-gallery-disclosure">
-              <summary>
-                {zh
-                  ? `查看實際畫面（${project.images.length}）`
-                  : `View project screenshots (${project.images.length})`}
-              </summary>
-              <div className="case-gallery">
-                {project.images.map((image) => (
-                  <figure key={image.src}>
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      width={1280}
-                      height={800}
-                      sizes="(max-width: 1160px) 100vw, 1100px"
-                      unoptimized={!image.src.startsWith("/")}
-                    />
-                    <figcaption>{image.caption}</figcaption>
-                  </figure>
-                ))}
+            {project.team && (
+              <div>
+                <dt>{zh ? "團隊" : "Collaboration"}</dt>
+                <dd>{project.team}</dd>
               </div>
-            </details>
-          )}
-          {project.video && (
-            <figure className="case-video">
-              <video
-                controls
-                preload="metadata"
-                poster={project.video.poster}
-                aria-label={`${project.title} ${zh ? "展示影片" : "demo recording"}`}
-              >
-                <source src={project.video.src} />
-                <a href={project.video.src}>
-                  {zh ? "開啟展示影片" : "Open the demo recording"}
+            )}
+            {focus && (
+              <div>
+                <dt>{zh ? "領域" : "Focus"}</dt>
+                <dd>{focus}</dd>
+              </div>
+            )}
+            {project.stack.length > 0 && (
+              <div>
+                <dt>{zh ? "使用技術" : "Stack"}</dt>
+                <dd>
+                  <ul className="wk-tags">
+                    {project.stack.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
+        {!isCoverArt(project.slug) && pictures}
+        {project.video && (
+          <figure className="cs-video wk-shell">
+            <video
+              controls
+              preload="metadata"
+              poster={project.video.poster}
+              aria-label={`${project.title} ${zh ? "展示影片" : "demo recording"}`}
+            >
+              <source src={project.video.src} />
+              <a href={project.video.src}>
+                {zh ? "開啟展示影片" : "Open the demo recording"}
+              </a>
+            </video>
+            <figcaption>{project.video.caption}</figcaption>
+            {project.video.transcript && (
+              <details>
+                <summary>
+                  {zh ? "閱讀影片文字稿" : "Read the demo transcript"}
+                </summary>
+                <p>{project.video.transcript}</p>
+              </details>
+            )}
+          </figure>
+        )}
+        <div className="cs-layout wk-shell">
+          <aside className="case-toc">
+            <CaseTocSpy />
+            <nav aria-label={zh ? "專案目錄" : "Project contents"}>
+              {project.sections.map((section) => (
+                <a key={section.id} href={sectionHref(section.id)}>
+                  {section.title}
                 </a>
-              </video>
-              <figcaption>{project.video.caption}</figcaption>
-              {project.video.transcript && (
-                <details>
-                  <summary>
-                    {zh ? "閱讀影片文字稿" : "Read the demo transcript"}
-                  </summary>
-                  <p>{project.video.transcript}</p>
-                </details>
+              ))}
+              {separateArchitecture && (
+                <a href={sectionHref("project-architecture")}>
+                  {zh ? "專案架構" : "Project architecture"}
+                </a>
               )}
-            </figure>
-          )}
-          <div className="case-layout">
-            <aside className="case-toc">
-              <CaseTocSpy />
-              <nav aria-label={zh ? "專案目錄" : "Project contents"}>
-                <p className="eyebrow">{zh ? "內容導覽" : "IN THIS PROJECT"}</p>
-                {project.sections.map((section, index) => (
-                  <a key={section.id} href={sectionHref(section.id)}>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    {section.title}
-                  </a>
-                ))}
-                {separateArchitecture && (
-                  <a href={sectionHref("project-architecture")}>
-                    <span>↗</span>
-                    {zh ? "專案架構" : "Project architecture"}
-                  </a>
-                )}
-                {project.evidence.length > 0 && (
-                  <a href={sectionHref("evidence")}>
-                    <span>↗</span>
-                    {zh ? "原始碼與參考資料" : "Source references"}
-                  </a>
-                )}
-              </nav>
-            </aside>
-            <article className="case-article">
-              {project.sections.map((section, index) => (
+              {project.evidence.length > 0 && (
+                <a href={sectionHref("evidence")}>
+                  {zh ? "原始碼與參考資料" : "Evidence & references"}
+                </a>
+              )}
+            </nav>
+          </aside>
+          <article className="case-article">
+            {project.sections.map((section, index) => (
+              <Fragment key={section.id}>
                 <section
                   id={section.id}
-                  key={section.id}
                   className="case-section"
+                  data-layout={sectionLayout(project.slug, section)}
                 >
-                  <div className="case-section-heading">
-                    <span className="case-section-number" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h2>{section.title}</h2>
-                  </div>
+                  <h2>{section.title}</h2>
                   {section.paragraphs.map((paragraph, i) => (
-                    <p key={i}>{paragraph}</p>
+                    <Fragment key={i}>
+                      <p>{paragraph}</p>
+                      {i === 0 && (
+                        <SectionScreen slug={project.slug} section={section.id} locale={locale} />
+                      )}
+                    </Fragment>
                   ))}
                   {section.id === "architecture" &&
                     project.architecture.length > 0 && (
@@ -313,74 +344,86 @@ export default async function ProjectPage({ params, searchParams }: Props) {
                       <figcaption>
                         {section.code.caption || section.code.language}
                       </figcaption>
-                      <pre>
+                      {/* Long lines scroll sideways, so the keyboard has to reach them. */}
+                      <pre tabIndex={0}>
                         <code>{section.code.content}</code>
                       </pre>
                     </figure>
                   )}
                 </section>
-              ))}
-              {separateArchitecture && (
-                <section id="project-architecture" className="case-section">
-                  <h2>{zh ? "專案架構" : "Project architecture"}</h2>
-                  <ArchitectureDiagram project={project} locale={locale} />
-                </section>
-              )}
-              {project.evidence.length > 0 && (
-                <section
-                  id="evidence"
-                  className="case-section evidence-section"
-                >
-                  <div className="case-section-heading">
-                    <span className="case-section-number" aria-hidden="true">
-                      ↗
-                    </span>
-                    <div>
-                      <p className="eyebrow">
-                        {zh ? "延伸閱讀" : "READ THE SOURCE"}
-                      </p>
-                      <h2>
-                        {zh ? "原始碼與參考資料" : "Evidence & references"}
-                      </h2>
-                    </div>
-                  </div>
-                  <p>
-                    {zh
-                      ? "以下連結包含專案原始碼、報告與開發紀錄，可進一步了解技術細節及我的貢獻。"
-                      : "These links support the technical details above. Team implementation and my contribution are described separately."}
-                  </p>
-                  <ol>
-                    {project.evidence.map((source) => (
-                      <li key={source.url}>
-                        <a href={source.url} target="_blank" rel="noreferrer">
-                          {source.label}
-                          <Icon name="external" />
-                        </a>
-                        <p>{source.detail}</p>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              )}
-            </article>
-          </div>
-          {documents.length > 1 && (
-            <Link
-              href={portfolioHref(`/projects/${next.slug}`, locale)}
-              className="next-project"
-            >
-              <span className="eyebrow">
-                {zh ? "下一個專案" : "NEXT PROJECT"}
+                {inset && index === insetAfter && (
+                  <figure className="cs-inset" data-reveal>
+                    <Image
+                      src={inset.src}
+                      alt={inset.alt}
+                      width={1280}
+                      height={800}
+                      sizes="(max-width: 960px) 100vw, 760px"
+                      unoptimized={!inset.src.startsWith("/")}
+                    />
+                    <figcaption>{inset.caption}</figcaption>
+                  </figure>
+                )}
+              </Fragment>
+            ))}
+            {separateArchitecture && (
+              <section id="project-architecture" className="case-section">
+                <h2>{zh ? "專案架構" : "Project architecture"}</h2>
+                <ArchitectureDiagram project={project} locale={locale} />
+              </section>
+            )}
+            {project.evidence.length > 0 && (
+              <section id="evidence" className="case-section cs-evidence">
+                <h2>{zh ? "原始碼與參考資料" : "Evidence & references"}</h2>
+                <p>
+                  {zh
+                    ? "以下連結包含專案原始碼、報告與開發紀錄，可進一步了解技術細節及我的貢獻。"
+                    : "These links support the technical details above. Team implementation and my contribution are described separately."}
+                </p>
+                <ul>
+                  {project.evidence.map((source) => (
+                    <li key={source.url}>
+                      <a href={source.url} target="_blank" rel="noreferrer">
+                        {source.label}
+                        <Icon name="external" />
+                      </a>
+                      <p>{source.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {awardPhoto && (
+              <figure className="cs-inset" data-reveal>
+                <Image
+                  src={awardPhoto.src}
+                  alt={awardPhoto.alt[zh ? "zh" : "en"]}
+                  width={awardPhoto.width}
+                  height={awardPhoto.height}
+                  sizes="(max-width: 960px) 100vw, 860px"
+                />
+                <figcaption>{awardPhoto.caption[zh ? "zh" : "en"]}</figcaption>
+              </figure>
+            )}
+          </article>
+        </div>
+        {isCoverArt(project.slug) && pictures}
+        {documents.length > 1 && (
+          <div className="cs-next wk-shell" data-line={nextDocument.collection} data-reveal>
+            <Link href={portfolioHref(`/projects/${next.slug}`, locale)}>
+              <span className="cs-next-picture">
+                <ProjectThumb project={next} locale={locale} sizes="360px" />
               </span>
               <span>
-                {next.title}
-                <Icon />
+                <small>{zh ? "下一個專案" : "Next project"}</small>
+                <strong>{next.title}</strong>
               </span>
+              <Icon />
             </Link>
-          )}
-        </main>
-        <SiteFooter locale={locale} />
-      </div>
+          </div>
+        )}
+      </main>
+      <SiteFooter locale={locale} />
     </HomeThemeSwitcher>
   );
 }

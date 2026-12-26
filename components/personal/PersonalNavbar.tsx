@@ -3,32 +3,48 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { isSafeHttpUrl } from "@/lib/validation";
 
+/** Short on purpose, and the same in the bar and the menu: the logo goes home, the rest is a scroll away. */
 const links = [
-  { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/#contact" },
   { label: "Portfolio", href: "/portfolio" },
 ];
-const fallbackResume =
-  "https://drive.google.com/file/d/1ydMe7BYLDkXabV9UNFn5D9Nby9zaH6HA/view";
+/** Every home section in page order, so a link is marked only while its own section is read. */
+const spiedSections = [
+  { id: "about", href: "/#about" },
+  { id: "experience", href: "/#experience" },
+  { id: "blog", href: "/#blog" },
+  { id: "work", href: "/#work" },
+  { id: "contact", href: "/#contact" },
+];
 
-export default function PersonalNavbar({ resumeUrl }: { resumeUrl?: string }) {
+export default function PersonalNavbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [section, setSection] = useState("/");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
-  const safeResume = isSafeHttpUrl(resumeUrl) ? resumeUrl : fallbackResume;
 
   useEffect(() => {
     let frame = 0;
     function update() {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setScrolled(window.scrollY > 16));
+      frame = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 16);
+        const line = window.innerHeight * 0.4;
+        const passed = spiedSections.filter(({ id }) => {
+          const element = document.getElementById(id);
+          return element && element.getBoundingClientRect().top <= line;
+        });
+        // The last section can be too short to ever reach the line.
+        const atEnd =
+          window.scrollY > 0 &&
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+        setSection((atEnd ? spiedSections : passed).at(-1)?.href ?? "/");
+      });
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -55,11 +71,19 @@ export default function PersonalNavbar({ resumeUrl }: { resumeUrl?: string }) {
     };
   }, [open]);
 
-  function isCurrent(href: string) {
-    return href === "/"
-      ? pathname === "/"
-      : !href.includes("#") &&
-          (pathname === href || pathname.startsWith(`${href}/`));
+  /** On the home page, Blog scrolls to the articles like its neighbours do. */
+  function resolve(href: string) {
+    return href === "/blog" && pathname === "/" ? "/#blog" : href;
+  }
+
+  function currentState(href: string) {
+    if (pathname === "/")
+      return href === section ? (href === "/" ? "page" : "location") : undefined;
+    return href !== "/" &&
+      !href.includes("#") &&
+      (pathname === href || pathname.startsWith(`${href}/`))
+      ? "page"
+      : undefined;
   }
 
   return (
@@ -94,8 +118,8 @@ export default function PersonalNavbar({ resumeUrl }: { resumeUrl?: string }) {
             {links.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
-                aria-current={isCurrent(link.href) ? "page" : undefined}
+                href={resolve(link.href)}
+                aria-current={currentState(resolve(link.href))}
                 className={
                   link.href === "/portfolio"
                     ? "personal-portfolio-link"
@@ -109,14 +133,6 @@ export default function PersonalNavbar({ resumeUrl }: { resumeUrl?: string }) {
               </Link>
             ))}
           </nav>
-          <a
-            href={safeResume}
-            target="_blank"
-            rel="noreferrer"
-            className="personal-cv"
-          >
-            Download CV
-          </a>
         </div>
         <button
           ref={toggleRef}
@@ -153,9 +169,9 @@ export default function PersonalNavbar({ resumeUrl }: { resumeUrl?: string }) {
           {links.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={resolve(link.href)}
               onClick={() => setOpen(false)}
-              aria-current={isCurrent(link.href) ? "page" : undefined}
+              aria-current={currentState(resolve(link.href))}
               className={
                 link.href === "/portfolio"
                   ? "personal-portfolio-link"
@@ -166,15 +182,6 @@ export default function PersonalNavbar({ resumeUrl }: { resumeUrl?: string }) {
               {link.href === "/portfolio" && <span aria-hidden="true"> ↗</span>}
             </Link>
           ))}
-          <a
-            href={safeResume}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => setOpen(false)}
-            className="personal-cv"
-          >
-            Download CV
-          </a>
         </nav>
       )}
     </header>

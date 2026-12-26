@@ -555,14 +555,3 @@ export default function ProjectArtwork({
     </div>
   );
 }
-
-export function ProjectAwardBadge({ slug, locale }: { slug: string; locale: PortfolioLocale }) {
-  if (slug !== "sigmile" && slug !== "employa") return null;
-  const zh = locale === "zh-TW";
-  const champion = slug === "sigmile";
-  const label = champion ? (zh ? "冠軍" : "Champion") : (zh ? "亞軍" : "Runner-up");
-  const detail = champion
-    ? (zh ? "2026 統一企業商業競賽 · 捷盛運輸組冠軍" : "2026 Uni-President Business Competition · J-Sheng track champion")
-    : (zh ? "2026 YTP 黑客松 · 青年組亞軍" : "2026 YTP Hackathon · Youth Division runner-up");
-  return <span className={styles.awardBadge} data-rank={champion ? "first" : "second"} title={detail} aria-label={detail}>{label}</span>;
-}

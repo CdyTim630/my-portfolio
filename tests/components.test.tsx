@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { RememberEntry } from "@/components/entry-page";
 import HomeThemeSwitcher from "@/components/HomeThemeSwitcher";
 import Navbar from "@/components/Navbar";
 import ProjectFilter from "@/components/portfolio/ProjectFilter";
@@ -11,6 +12,7 @@ vi.mock("next/navigation", () => ({
 
 beforeEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
   vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: false }));
 });
 
@@ -39,6 +41,18 @@ describe("project discovery", () => {
 });
 
 describe("keyboard navigation", () => {
+  it("leads back to the front page the visitor came from", () => {
+    const from = (page: "home" | "portfolio") => {
+      render(<RememberEntry page={page} />).unmount();
+      const { container, unmount } = render(<Navbar />);
+      const href = container.querySelector(".wordmark")!.getAttribute("href");
+      unmount();
+      return href;
+    };
+    expect(from("home")).toBe("/");
+    expect(from("portfolio")).toBe("/portfolio?lang=en");
+  });
+
   it("keeps engineering anchors separate from the personal website", () => {
     render(<Navbar />);
     expect(screen.getByTitle("Portfolio home")).toHaveAttribute("href", "/portfolio?lang=en");
@@ -65,12 +79,22 @@ describe("keyboard navigation", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(toggle);
     const menu = screen.getByRole("navigation", { name: "Mobile navigation" });
+    expect(within(menu).getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Projects", "About", "Contact", "Personal website ↗",
+    ]);
     const projectsLink = within(menu).getByRole("link", { name: "Projects" });
     projectsLink.focus();
     fireEvent.keyDown(projectsLink, { key: "Escape" });
     expect(screen.queryByRole("navigation", { name: "Mobile navigation" })).not.toBeInTheDocument();
     expect(toggle).toHaveFocus();
     expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("closes the mobile menu when the page beside it is pressed", () => {
+    render(<Navbar />);
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole("navigation", { name: "Mobile navigation" })).not.toBeInTheDocument();
   });
 
   it("closes the mobile menu after a destination is selected", () => {

@@ -14,28 +14,19 @@ export default function ArchitectureDiagram({
   return (
     <figure className="architecture-diagram">
       <figcaption>
-        <div>
-          <strong>
-            {isResearch
-              ? zh
-                ? "研究流程"
-                : "Research workflow"
-              : zh
-                ? "系統架構"
-                : "How the pieces connect"}
-          </strong>
-        </div>
+        {isResearch
+          ? zh
+            ? "研究流程"
+            : "Research workflow"
+          : zh
+            ? "系統架構"
+            : "How the pieces connect"}
       </figcaption>
-      <ol className="architecture-nodes">
-        {project.architecture.map((node, index) => (
+      <ol className="architecture-nodes" data-across={project.architecture.length < 5 ? "" : undefined} data-reveal>
+        {project.architecture.map((node) => (
           <li key={node.label}>
-            <span className="architecture-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div>
-              <strong>{node.label}</strong>
-              <p>{node.detail}</p>
-            </div>
+            <strong>{node.label}</strong>
+            <p>{node.detail}</p>
           </li>
         ))}
       </ol>

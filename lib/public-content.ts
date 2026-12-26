@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { createPublicClient } from "./supabase/public";
 import { isMediumStoryUrl } from "./medium";
+import { readLocalPreviewContent } from "./local-preview-content";
 import { parsePositiveId } from "./validation";
 
 export interface PublicPost {
@@ -36,7 +37,12 @@ export const getPublicContent = cache(async (): Promise<{
   available: boolean;
 }> => {
   const supabase = createPublicClient();
-  if (!supabase) return { posts: [], categories: [], experiences: [], available: false };
+  if (!supabase) {
+    const preview = await readLocalPreviewContent();
+    return preview
+      ? { ...preview, available: true }
+      : { posts: [], categories: [], experiences: [], available: false };
+  }
   try {
     const [posts, categories, experiences] = await Promise.all([
       supabase.from("posts").select(postColumns).eq("published", true).order("created_at", { ascending: false }),
@@ -64,7 +70,13 @@ export const getPublishedPost = cache(async (id: string): Promise<{ post: Public
   let numericId: number;
   try { numericId = parsePositiveId(id); } catch { return { post: null, available: true }; }
   const supabase = createPublicClient();
-  if (!supabase) return { post: null, available: false };
+  if (!supabase) {
+    const preview = await readLocalPreviewContent();
+    return {
+      post: preview?.posts.find((post) => post.id === numericId) ?? null,
+      available: preview !== null,
+    };
+  }
   try {
     const { data, error } = await supabase.from("posts").select(postColumns).eq("id", numericId).eq("published", true).maybeSingle();
     return { post: data as PublicPost | null, available: !error };
