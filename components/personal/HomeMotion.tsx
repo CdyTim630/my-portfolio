@@ -52,6 +52,8 @@ export default function HomeMotion() {
 
     function measure() {
       const box = main!.getBoundingClientRect();
+      // Leaving the page takes it off screen first: there is nothing to measure.
+      if (!box.height) return;
       const narrow = box.width < 860;
       const radius = narrow ? 16 : 28;
 
